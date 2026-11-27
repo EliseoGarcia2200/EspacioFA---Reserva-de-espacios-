@@ -38,11 +38,3 @@ app.include_router(resenas_router)
 app.include_router(reportes_router)
 
 
-#@app.get("/", tags=["Root"])
-def root():
-    return {
-        "sistema":  "EspacioFA",
-        "version":  "1.0.0",
-        "docs":     "/docs",
-        "redoc":    "/redoc",
-    }
