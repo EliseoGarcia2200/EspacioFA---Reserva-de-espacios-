@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de espacios — EspacioFA</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gill+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+   <link rel="icon" type="image/jpeg" href="img/STAR.jpeg">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body, body.theme-dark {
+      --bg: #091426; 
+      --bg2: #230c2d; 
+      --border: #b56cb8; 
+      --text: #a1f4ff; 
+      --text2: #cae2ed; 
+      --primary: #2d55e9;
+      --primary-h: #11caeb;
+      --primary-l: #4cc6ff;
+      --radius: 8px;
+    }
+
+    /* Tema Claro */
+    body.theme-light {
+      --bg: #ffffff;        /* Fondo principal blanco y limpio */
+      --bg2: #f4f6f9;       /* Fondo secundario (gris muy claro para tarjetas/stats) */
+      --border: #d2d9e1;    /* Bordes sutiles azulados/grises */
+      --text: #003b64;      /* Texto principal: Azul profundo institucional de la BUAP */
+      --text2: #50667a;     /* Texto secundario: Gris azulado legible */
+      --primary: #00568f;   /* Botones y acentos: Azul BUAP sólido */
+      --primary-h: #00aeef; /* Hover: Azul brillante/celeste de los enlaces de la página */
+      --primary-l: #e6f0f7; /* Fondos de etiquetas: Azul claro muy suave */
+      --radius: 8px;
+      
+    }
+
+    /* Tema esmeralda  */
+    body.theme-faculty {
+      --bg: #061413;         /* Fondo verde oscuro profundo nocturno */
+  --bg2: #0b2420;        /* Bloques de estadísticas y secciones oscuras */
+  --border: #14463e;     /* Bordes en verde pino */
+  --text: #34d399;       /* Texto principal en verde esmeralda brillante */
+  --text2: #a7f3d0;      /* Texto secundario en tono menta suave */
+  --primary: #059669;    /* Botones principales en verde sólido */
+  --primary-h: #10b981;  /* Hover iluminado */
+  --primary-l: #064e3b;  /* Fondo de etiquetas en verde bosque */
+  --radius: 8px;
+      
+      
+}
+    body { font-family:'Gill Sans',-apple-system,sans-serif; background:var(--bg2); color:var(--text); }
+
+    /* NAV */
+    .nav { display:flex; align-items:center; justify-content:space-between; padding:0.875rem 2rem; border-bottom:0.5px solid var(--border); background:var(--bg2); position:sticky; top:0; z-index:100; }
+    .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .nav-logo-icon { width:32px; height:32px; border-radius:var(--radius); background:var(--primary); display:flex; align-items:center; justify-content:center; }
+    .nav-links { display:flex; gap:20px; align-items:center; }
+    .nav-links a { font-size:18px; color:var(--text2); text-decoration:none; }
+    .nav-links a.active { color:var(--primary); font-weight:500; }
+    .btn-primary { background:var(--primary); color:#54d299; border:none; padding:7px 16px; border-radius:var(--radius); font-size:16px; cursor:pointer; font-weight:500; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+    .btn-primary:hover { background:var(--primary-h); }
+    .btn-sm { padding:5px 12px; font-size:15px; }
+    .btn-outline { background:transparent; color:var(--text); border:2.5px solid var(--border); padding:7px 16px; border-radius:var(--radius); font-size:16px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+    .btn-outline:hover { background:var(--bg2); }
+
+    /* PAGE HEADER */
+    .page-header { padding:1.5rem 2rem 1rem; border-bottom:1.5px solid var(--border); background:var(--bg); }
+    .page-header h1 { font-size:20px; font-weight:500; margin-bottom:3px; }
+    .page-header p { font-size:13px; color:var(--text2); }
+
+    /* TOOLBAR */
+    .toolbar { padding:1rem 2rem; display:flex; gap:12px; align-items:center; flex-wrap:wrap; border-bottom:0.5px solid var(--border); background:var(--bg); }
+    .search-wrap { position:relative; flex:1; min-width:180px; }
+    .search-wrap i { position:absolute; left:10px; top:50%; transform:translateY(-50%); font-size:16px; color:var(--text2); pointer-events:none; }
+    .search-wrap input { width:100%; padding:7px 12px 7px 34px; border:0.5px solid var(--border); border-radius:var(--radius); background:var(--bg); font-size:13px; color:var(--text); }
+    .search-wrap input:focus { outline:none; border-color:var(--primary); }
+    select { padding:7px 12px; border:0.5px solid var(--border); border-radius:var(--radius); font-size:13px; color:var(--text); background:var(--bg); cursor:pointer; }
+    select:focus { outline:none; border-color:var(--primary); }
+    .view-toggle { display:flex; border:0.5px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+    .view-btn { padding:6px 10px; background:transparent; border:none; cursor:pointer; color:var(--text2); font-size:16px; }
+    .view-btn.active { background:var(--primary); color:#E6F1FB; }
+
+    /* RESULTS BAR */
+    .results-bar { padding:0.75rem 2rem; display:flex; align-items:center; justify-content:space-between; background:var(--bg); border-bottom:0.5px solid var(--border); }
+    .results-count { font-size:16px; color:var(--text2); }
+
+    /* LAYOUT */
+    .main-layout { display:flex; min-height:calc(100vh - 260px); }
+
+    /* SIDEBAR */
+    .sidebar { width:220px; min-width:220px; border-right:0.5px solid var(--border); padding:1.25rem; background:var(--bg); }
+    .filter-group { margin-bottom:1.5rem; }
+    .filter-label { font-size:15px; font-weight:500; color:var(--text2); text-transform:uppercase; letter-spacing:.06em; margin-bottom:10px; }
+    .check-item { display:flex; align-items:center; gap:8px; margin-bottom:8px; cursor:pointer; }
+    .check-item input { accent-color:var(--primary); width:14px; height:14px; cursor:pointer; }
+    .check-item label { font-size:16px; color:var(--text); cursor:pointer; flex:1; }
+    .check-item span { font-size:16px; color:var(--text2); background:var(--bg2); padding:1px 7px; border-radius:99px; }
+    .status-dot { width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:4px; }
+    .range-row { display:flex; justify-content:space-between; font-size:16px; color:var(--text2); margin-bottom:6px; }
+    input[type=range] { width:100%; accent-color:var(--primary); }
+
+    /* GRID */
+    .grid-area { flex:1; padding:1.25rem 1.5rem; }
+    .spaces-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; }
+    .space-card { background:var(--bg); border:0.5px solid var(--border); border-radius:12px; overflow:hidden; cursor:pointer; transition:border-color .15s; }
+    .space-card:hover { border-color:var(--primary); }
+    .card-img { height:80px; display:flex; align-items:center; justify-content:center; }
+    .card-body { padding:10px 12px; }
+    .card-type-label { font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--text2); margin-bottom:3px; }
+    .card-name { font-size:14px; font-weight:500; margin-bottom:5px; }
+    .card-meta { display:flex; gap:10px; font-size:13px; color:var(--text2); margin-bottom:8px; }
+    .badge { font-size:11px; padding:3px 9px; border-radius:99px; font-weight:500; display:inline-block; }
+    .badge-disp { background:#EAF3DE; color:#3B6D11; }
+    .badge-ocup { background:#FCEBEB; color:#A32D2D; }
+    .badge-mant { background:#FAEEDA; color:#854F0B; }
+    .card-foot { border-top:0.5px solid var(--border); padding:8px 12px; display:flex; justify-content:space-between; align-items:center; }
+
+    /* LIST VIEW */
+    .list-area { flex:1; padding:1.25rem 1.5rem; overflow-x:auto; }
+    .list-table { width:100%; border-collapse:collapse; font-size:13px; background:var(--bg); border-radius:12px; overflow:hidden; border:0.5px solid var(--border); }
+    .list-table th { text-align:left; padding:9px 14px; font-size:11px; font-weight:500; color:var(--text2); text-transform:uppercase; letter-spacing:.05em; border-bottom:0.5px solid var(--border); background:var(--bg2); }
+    .list-table td { padding:11px 14px; border-bottom:0.5px solid var(--border); color:var(--text); vertical-align:middle; }
+    .list-table tr:last-child td { border-bottom:none; }
+    .list-table tr:hover td { background:var(--bg2); cursor:pointer; }
+    .type-chip { font-size:11px; padding:3px 9px; border-radius:99px; font-weight:500; }
+    .chip-salon { background:#E6F1FB; color:#0C447C; }
+    .chip-sala  { background:#E1F5EE; color:#085041; }
+    .chip-aud   { background:#EEEDFE; color:#3C3489; }
+    .chip-lab   { background:#FAEEDA; color:#633806; }
+
+    /* EMPTY / SKELETON */
+    .empty-state { text-align:center; padding:3rem 1rem; color:var(--text2); }
+    .skeleton { background:linear-gradient(90deg,var(--bg2) 25%,var(--border) 50%,var(--bg2) 75%); background-size:200% 100%; animation:shimmer 1.2s infinite; border-radius:var(--radius); }
+    @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+    .hidden { display:none !important; }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon"><img src="img/STAR.jpeg" alt="EspacioFA" style="width:125%;height:125%;object-fit:contain;"></div>
+    <span style="color:var(--primary-h);">Espacio<span style="color:var(--primary-h);">FA</span></span>
+  </a>
+
+  <div class="nav-links">
+    <a href="index.html">Inicio</a>
+    <a href="catalogo.html" class="active">Espacios</a>
+    <a href="mis-reservas.html">Mis reservas</a>
+  </div>
+  <select id="theme-select" style="background: var(--bg2); color: var(--text); border: 0.5px solid var(--border); padding: 4px 8px; border-radius: var(--radius); cursor: pointer; font-family: inherit; font-size: 12px;">
+    <option value="theme-dark">Modo Oscuro</option>
+    <option value="theme-light">Modo BUAP</option>
+    <option value="theme-faculty">Modo Esmeralda</option>
+  </select>
+  <div id="navbar-usuario"></div>
+  
+</nav>
+
+<div class="page-header">
+  <h1>Catálogo de espacios</h1>
+  <p>Consulta disponibilidad y reserva el espacio que necesitas</p>
+</div>
+
+<div class="toolbar">
+  <div class="search-wrap">
+    <i class="ti ti-search"></i>
+    <input type="text" id="searchInput" placeholder="Buscar por nombre o edificio..." oninput="applyFilters()">
+  </div>
+  <select id="tipoSelect" onchange="applyFilters()">
+    <option value="">Todos los tipos</option>
+    <option value="salon">Salón</option>
+    <option value="sala">Sala de juntas</option>
+    <option value="auditorio">Auditorio</option>
+    <option value="laboratorio">Laboratorio</option>
+  </select>
+  <select id="statusSelect" onchange="applyFilters()">
+    <option value="">Cualquier estado</option>
+    <option value="disponible">Disponible</option>
+    <option value="ocupado">Ocupado</option>
+    <option value="mantenimiento">Mantenimiento</option>
+  </select>
+  <select id="capSelect" onchange="applyFilters()">
+    <option value="">Capacidad</option>
+    <option value="small">Hasta 15 personas</option>
+    <option value="medium">16 – 50 personas</option>
+    <option value="large">Más de 50</option>
+  </select>
+  <select id = "edificioSelect" onChange="applyFilters()">
+    <option value="">Todos los edificios</option>
+    <option value="Edificio ADM1">Edificio ADM1</option>
+    <option value="Edificio ADM2">Edificio ADM2</option>
+    <option value="Edificio ADM3">Edificio ADM3</option>
+    <option value="Edificio ADM4">Edificio ADM4</option>
+    <option value="Edificio ADM5">Edificio ADM5</option>
+    <option value="Edificio ADM6">Edificio ADM6</option>
+  </select>
+  <div class="view-toggle">
+    <button class="view-btn active" id="btnGrid" onclick="setView('grid')" title="Vista cuadrícula"><i class="ti ti-layout-grid"></i></button>
+    <button class="view-btn" id="btnList" onclick="setView('list')" title="Vista lista"><i class="ti ti-list"></i></button>
+  </div>
+</div>
+
+<div class="results-bar">
+  <span class="results-count" id="resultsCount">Cargando espacios...</span>
+  <button class="btn-outline" style="font-size:15px;padding:5px 10px;" onclick="resetFilters()">
+    <i class="ti ti-refresh" style="font-size:15px;"></i> Limpiar filtros
+  </button>
+</div>
+
+<div class="main-layout">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="filter-group">
+      <div class="filter-label">Tipo de espacio</div>
+      <label class="check-item"><input type="checkbox" checked onchange="applyFilters()"><label>Salones</label><span id="cntSalon">0</span></label>
+      <label class="check-item"><input type="checkbox" checked onchange="applyFilters()"><label>Salas de juntas</label><span id="cntSala">0</span></label>
+      <label class="check-item"><input type="checkbox" checked onchange="applyFilters()"><label>Auditorios</label><span id="cntAud">0</span></label>
+      <label class="check-item"><input type="checkbox" checked onchange="applyFilters()"><label>Laboratorios</label><span id="cntLab">0</span></label>
+    </div>
+    <div class="filter-group">
+      <div class="filter-label">Estado</div>
+      <label class="check-item"><input type="checkbox" checked onchange="applyFilters()"><label><span class="status-dot" style="background:#639922;"></span>Disponible</label><span id="cntDisp">0</span></label>
+      <label class="check-item"><input type="checkbox" checked onchange="applyFilters()"><label><span class="status-dot" style="background:#E24B4A;"></span>Ocupado</label><span id="cntOcup">0</span></label>
+      <label class="check-item"><input type="checkbox" checked onchange="applyFilters()"><label><span class="status-dot" style="background:#EF9F27;"></span>Mantenimiento</label><span id="cntMant">0</span></label>
+    </div>
+    <div class="filter-group">
+      <div class="filter-label">Capacidad máxima</div>
+      <div class="range-row"><span>Mín: 5</span><span id="capVal">Máx: 200</span></div>
+      <input type="range" id="capRange" min="5" max="200" value="200" step="5"
+        oninput="document.getElementById('capVal').textContent='Máx: '+this.value; applyFilters()">
+    </div>
+  </div>
+
+  <!-- GRID VIEW -->
+  <div id="gridView" class="grid-area">
+    <div class="spaces-grid" id="cardsGrid">
+      <!-- skeletons -->
+      <div class="space-card"><div class="skeleton" style="height:80px;border-radius:0;"></div><div class="card-body"><div class="skeleton" style="height:10px;width:40%;margin-bottom:8px;"></div><div class="skeleton" style="height:14px;width:70%;margin-bottom:10px;"></div><div class="skeleton" style="height:22px;width:80px;border-radius:99px;"></div></div></div>
+      <div class="space-card"><div class="skeleton" style="height:80px;border-radius:0;"></div><div class="card-body"><div class="skeleton" style="height:10px;width:40%;margin-bottom:8px;"></div><div class="skeleton" style="height:14px;width:70%;margin-bottom:10px;"></div><div class="skeleton" style="height:22px;width:80px;border-radius:99px;"></div></div></div>
+      <div class="space-card"><div class="skeleton" style="height:80px;border-radius:0;"></div><div class="card-body"><div class="skeleton" style="height:10px;width:40%;margin-bottom:8px;"></div><div class="skeleton" style="height:14px;width:70%;margin-bottom:10px;"></div><div class="skeleton" style="height:22px;width:80px;border-radius:99px;"></div></div></div>
+      <div class="space-card"><div class="skeleton" style="height:80px;border-radius:0;"></div><div class="card-body"><div class="skeleton" style="height:10px;width:40%;margin-bottom:8px;"></div><div class="skeleton" style="height:14px;width:70%;margin-bottom:10px;"></div><div class="skeleton" style="height:22px;width:80px;border-radius:99px;"></div></div></div>
+    </div>
+    <div id="emptyState" class="empty-state hidden">
+      <i class="ti ti-mood-sad" style="font-size:40px;display:block;margin-bottom:12px;"></i>
+      <div style="font-size:15px;font-weight:500;margin-bottom:6px;">Sin resultados</div>
+      <div style="font-size:13px;">Intenta ajustar los filtros</div>
+    </div>
+  </div>
+
+  <!-- LIST VIEW -->
+  <div id="listView" class="list-area hidden">
+    <table class="list-table" id="listTable">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Tipo</th>
+          <th>Edificio</th>
+          <th>Capacidad</th>
+          <th>Estado</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="listBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/temas.js"></script>
+<script>
+  inicializarNavbar();
+
+  const ICONOS = {
+    salon:       { bg:'#E6F1FB', color:'#378ADD', icon:'ti-school' },
+    sala:        { bg:'#E1F5EE', color:'#1D9E75', icon:'ti-presentation' },
+    auditorio:   { bg:'#EEEDFE', color:'#7F77DD', icon:'ti-microphone' },
+    laboratorio: { bg:'#FAEEDA', color:'#BA7517', icon:'ti-device-desktop' },
+  };
+
+  function imgEspacio(e) {
+    return 'img/espacios/' + e.nombre.replace(/\s+/g, '_') + '.png';
+  }
+  function onImgError(img, edificio) {
+    const fallback = 'img/espacios/' + edificio.replace(/\s+/g, '_') + '.png';
+    if (img.src.includes(fallback)) {
+      img.style.display = 'none';
+      img.nextElementSibling.style.display = 'flex';
+    } else {
+      img.src = fallback;
+    }
+  }
+
+ 
+
+  let todos = [];
+  let vistaActual = 'grid';
+
+  async function cargarEspacios() {
+    try {
+      todos = await API.getEspacios();
+      // Actualizar contadores sidebar
+      document.getElementById('cntSalon').textContent = todos.filter(e=>e.tipo==='salon').length;
+      document.getElementById('cntSala').textContent  = todos.filter(e=>e.tipo==='sala').length;
+      document.getElementById('cntAud').textContent   = todos.filter(e=>e.tipo==='auditorio').length;
+      document.getElementById('cntLab').textContent   = todos.filter(e=>e.tipo==='laboratorio').length;
+      document.getElementById('cntDisp').textContent  = todos.filter(e=>e.estado==='disponible').length;
+      document.getElementById('cntOcup').textContent  = todos.filter(e=>e.estado==='ocupado').length;
+      document.getElementById('cntMant').textContent  = todos.filter(e=>e.estado==='mantenimiento').length;
+      applyFilters();
+    } catch(e) {
+      document.getElementById('cardsGrid').innerHTML =
+        '<p style="color:var(--text2);font-size:13px;grid-column:1/-1;">No se pudieron cargar los espacios. Verifica que el servidor esté corriendo en http://127.0.0.1:8000</p>';
+    }
+  }
+
+  function applyFilters() {
+    const q      = document.getElementById('searchInput').value.toLowerCase();
+    const tipo   = document.getElementById('tipoSelect').value;
+    const estado = document.getElementById('statusSelect').value;
+    const cap    = document.getElementById('capSelect').value;
+    const maxCap = parseInt(document.getElementById('capRange').value);
+    const edificio = document.getElementById('edificioSelect').value;
+
+    const lista = todos.filter(e => {
+      const matchQ = !q || e.nombre.toLowerCase().includes(q) || e.edificio.toLowerCase().includes(q);
+      const matchT = !tipo   || e.tipo === tipo;
+      const matchS = !estado || e.estado === estado;
+      const matchE = !edificio || e.edificio === edificio;
+      const matchC = e.capacidad <= maxCap;
+      let matchCap = true;
+      if (cap === 'small')  matchCap = e.capacidad <= 15;
+      if (cap === 'medium') matchCap = e.capacidad >= 16 && e.capacidad <= 50;
+      if (cap === 'large')  matchCap = e.capacidad > 50;
+      return matchQ && matchT && matchS && matchE && matchC && matchCap;
+    });
+
+    document.getElementById('resultsCount').textContent =
+      `Mostrando ${lista.length} espacio${lista.length !== 1 ? 's' : ''}`;
+
+    if (vistaActual === 'grid') renderGrid(lista);
+    else renderList(lista);
+
+    
+  }
+
+  function renderGrid(lista) {
+    const grid  = document.getElementById('cardsGrid');
+    const empty = document.getElementById('emptyState');
+    if (!lista.length) { grid.innerHTML=''; empty.classList.remove('hidden'); return; }
+    empty.classList.add('hidden');
+    grid.innerHTML = lista.map(e => {
+      const cfg = ICONOS[e.tipo] || ICONOS.salon;
+      const badge = e.estado === 'disponible'
+        ? '<span class="badge badge-disp">Disponible</span>'
+        : e.estado === 'ocupado'
+        ? '<span class="badge badge-ocup">Ocupado</span>'
+        : '<span class="badge badge-mant">Mantenimiento</span>';
+      const btn = e.estado !== 'mantenimiento'
+        ? `<a href="${e.estado==='disponible'?'reserva':'detalle'}.html?id=${e.id}" class="${e.estado==='disponible'?'btn-primary':'btn-outline'} btn-sm" onclick="event.stopPropagation()">${e.estado==='disponible'?'Reservar':'Ver horarios'}</a>`
+        : `<button class="btn-outline btn-sm" disabled style="opacity:.5;">No disponible</button>`;
+      return `
+        <div class="space-card" onclick="window.location='detalle.html?id=${e.id}'">
+          <div class="card-img" style="background:${cfg.bg};overflow:hidden;position:relative;">
+            <img src="${imgEspacio(e)}"
+                 onerror="onImgError(this,'${e.edificio}')"
+                 style="width:100%;height:100%;object-fit:cover;display:block;"
+                 alt="${e.nombre}">
+            <div style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:${cfg.bg};">
+              <i class="ti ${cfg.icon}" style="font-size:36px;color:${cfg.color};"></i>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-type-label">${e.tipo}</div>
+            <div class="card-name">${e.nombre}</div>
+            <div class="card-meta">
+              <span><i class="ti ti-users" style="font-size:11px;vertical-align:-1px;"></i> ${e.capacidad}</span>
+              <span><i class="ti ti-map-pin" style="font-size:11px;vertical-align:-1px;"></i> ${e.edificio}</span>
+            </div>
+            ${badge}
+          </div>
+          <div class="card-foot">
+            <div style="display:flex;gap:5px;font-size:13px;color:var(--text2);">
+              ${(JSON.parse(e.amenidades||'[]')).slice(0,3).map(a => `<i class="ti ${amenidadIcon(a)}" title="${a}"></i>`).join('')}
+            </div>
+            ${btn}
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  
+
+  function renderList(lista) {
+    const body  = document.getElementById('listBody');
+    const empty = document.getElementById('emptyList');
+    if (!lista.length) { body.innerHTML=''; empty.classList.remove('hidden'); return; }
+    empty.classList.add('hidden');
+    body.innerHTML = lista.map(e => {
+      const chip  = `<span class="type-chip chip-${e.tipo}">${e.tipo}</span>`;
+      const badge = e.estado==='disponible'
+        ? '<span class="badge badge-disp">Disponible</span>'
+        : e.estado==='ocupado'
+        ? '<span class="badge badge-ocup">Ocupado</span>'
+        : '<span class="badge badge-mant">Mantenimiento</span>';
+      const btn = e.estado !== 'mantenimiento'
+        ? `<a href="${e.estado==='disponible'?'reserva':'detalle'}.html?id=${e.id}" class="${e.estado==='disponible'?'btn-primary':'btn-outline'} btn-sm">${e.estado==='disponible'?'Reservar':'Ver horarios'}</a>`
+        : `<button class="btn-outline btn-sm" disabled style="opacity:.5;">No disponible</button>`;
+      return `<tr onclick="window.location='detalle.html?id=${e.id}'">
+        <td style="font-weight:500;">${e.nombre}</td>
+        <td>${chip}</td>
+        <td style="color:var(--text2);">${e.edificio}</td>
+        <td style="color:var(--text2);">${e.capacidad} personas</td>
+        <td>${badge}</td>
+        <td style="text-align:right;">${btn}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  function amenidadIcon(a) {
+    const map = { proyector:'ti-device-tv', ac:'ti-wind', wifi:'ti-wifi', videoconf:'ti-video', audio:'ti-volume' };
+    return map[a] || 'ti-tool';
+  }
+
+  function setView(v) {
+    vistaActual = v;
+    document.getElementById('gridView').classList.toggle('hidden', v !== 'grid');
+    document.getElementById('listView').classList.toggle('hidden', v !== 'list');
+    document.getElementById('btnGrid').classList.toggle('active', v === 'grid');
+    document.getElementById('btnList').classList.toggle('active', v === 'list');
+    applyFilters();
+  }
+
+  function resetFilters() {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('tipoSelect').value  = '';
+    document.getElementById('statusSelect').value = '';
+    document.getElementById('capSelect').value   = '';
+    document.getElementById('edificioSelect').value = '';
+    document.getElementById('capRange').value    = 200;
+    document.getElementById('capVal').textContent = 'Máx: 200';
+    applyFilters();
+  }
+
+  cargarEspacios();
+</script>
+</body>
+</html>

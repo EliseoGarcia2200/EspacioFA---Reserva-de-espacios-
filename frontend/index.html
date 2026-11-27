@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EspacioFA — Facultad de Administración</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gill+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="icon" type="image/jpeg" href="img/STAR.jpeg">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    /* --- CONFIGURACIÓN DE TEMAS MEDIANTE VARIABLES --- */
+    /* Tema por defecto (Oscuro, que es el que se muestra en tu captura) */
+    body, body.theme-dark {
+      --bg: #091426; 
+      --bg2: #230c2d; 
+      --border: #b56cb8; 
+      --text: #a1f4ff; 
+      --text2: #cae2ed; 
+      --primary: #2d55e9;
+      --primary-h: #11caeb;
+      --primary-l: #4cc6ff;
+      --radius: 8px;
+    }
+
+    /* Tema Claro */
+    body.theme-light {
+      --bg: #ffffff;        /* Fondo principal blanco y limpio */
+      --bg2: #f4f6f9;       /* Fondo secundario (gris muy claro para tarjetas/stats) */
+      --border: #d2d9e1;    /* Bordes sutiles azulados/grises */
+      --text: #003b64;      /* Texto principal: Azul profundo institucional de la BUAP */
+      --text2: #50667a;     /* Texto secundario: Gris azulado legible */
+      --primary: #00568f;   /* Botones y acentos: Azul BUAP sólido */
+      --primary-h: #00aeef; /* Hover: Azul brillante/celeste de los enlaces de la página */
+      --primary-l: #e6f0f7; /* Fondos de etiquetas: Azul claro muy suave */
+      --radius: 8px;
+      
+    }
+
+    /* Tema esmeralda  */
+    body.theme-faculty {
+      --bg: #061413;         /* Fondo verde oscuro profundo nocturno */
+  --bg2: #0b2420;        /* Bloques de estadísticas y secciones oscuras */
+  --border: #14463e;     /* Bordes en verde pino */
+  --text: #34d399;       /* Texto principal en verde esmeralda brillante */
+  --text2: #a7f3d0;      /* Texto secundario en tono menta suave */
+  --primary: #059669;    /* Botones principales en verde sólido */
+  --primary-h: #10b981;  /* Hover iluminado */
+  --primary-l: #064e3b;  /* Fondo de etiquetas en verde bosque */
+  --radius: 8px;
+      
+      
+}
+    /* ------------------------------------------------- */
+    body { font-family: 'Gill Sans', sans-serif; font-size: 12px; background: var(--bg); color: var(--text); }
+
+    /* NAV */
+    .nav { display:flex; align-items:center; justify-content:space-between; padding:0.875rem 2rem; border-bottom:0.5px solid var(--border); position:sticky; top:0; background:var(--bg2); z-index:100; }
+    .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .nav-logo-icon { width:36px; height:36px; border-radius:var(--radius); background:var(--primary); display:flex; align-items:center; justify-content:center; }
+    .nav-links { display:flex; gap:24px; align-items:center; }
+    .nav-links a { font-size:18px; color:var(--text2); text-decoration:none; }
+    .nav-links a:hover { color:var(--text); }
+    .btn-primary { background:var(--primary); color:#eeb5dc; border:none; padding:8px 18px; border-radius:var(--radius); font-size:14px; cursor:pointer; font-weight:500; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+    .btn-primary:hover { background:var(--primary-h); }
+    .btn-outline { background:transparent; color:var(--text); border:0.5px solid var(--border); padding:8px 18px; border-radius:var(--radius); font-size:14px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+    .btn-outline:hover { background:var(--bg2); }
+
+    /* HERO */
+    .hero { padding:4rem 2rem 3rem; text-align:center; background:var(--bg); }
+    .hero-tag { display:inline-flex; align-items:center; gap:6px; background:var(--primary-l); color:var(--primary); font-size:12px; padding:4px 12px; border-radius:99px; margin-bottom:1.25rem; font-weight:500; }
+    .hero h1 { font-size:27px; font-weight:500; line-height:1.3; margin-bottom:1rem; max-width:560px; margin-left:auto; margin-right:auto; }
+    .hero p { font-size:15px; color:var(--text2); max-width:480px; margin:0 auto 2rem; line-height:1.7; }
+    .hero-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+
+    /* STATS */
+    .stats-bar { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; padding:1.5rem 2rem; border-top:0.5px solid var(--border); border-bottom:0.5px solid var(--border); background:var(--bg2); }
+    .stat-item { text-align:center; }
+    .stat-num { font-size:22px; font-weight:500; }
+    .stat-label { font-size:13px; color:var(--text2); margin-top:2px; }
+
+    /* ESPACIOS */
+    .section { padding:2.5rem 2rem; }
+    .section-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:1.5rem; flex-wrap:wrap; gap:10px; }
+    .section-title { font-size:18px; font-weight:500; }
+    .filter-tabs { display:flex; gap:8px; flex-wrap:wrap; }
+    .tab { font-size:13px; padding:5px 14px; border-radius:99px; border:0.5px solid var(--border); background:transparent; color:var(--text2); cursor:pointer; }
+    .tab.active { background:var(--primary); color:#E6F1FB; border-color:transparent; }
+    .spaces-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
+
+    /* CARD */
+    .space-card { background:var(--bg); border:0.5px solid var(--border); border-radius:12px; overflow:hidden; cursor:pointer; transition:border-color .15s; }
+    .space-card:hover { border-color:var(--primary); }
+    .card-img { height:90px; display:flex; align-items:center; justify-content:center; }
+    .card-body { padding:12px 14px; }
+    .card-type { font-size:11px; color:var(--text2); text-transform:uppercase; letter-spacing:.04em; margin-bottom:4px; }
+    .card-name { font-size:15px; font-weight:500; margin-bottom:6px; }
+    .card-meta { display:flex; gap:10px; font-size:12px; color:var(--text2); margin-bottom:10px; }
+    .badge { font-size:11px; padding:3px 10px; border-radius:99px; font-weight:500; }
+    .badge-disp { background:#EAF3DE; color:#01c92c; }
+    .badge-ocup { background:#FCEBEB; color:#A32D2D; }
+    .badge-mant { background:#FAEEDA; color:#854F0B; }
+    .card-footer-row { border-top:0.5px solid var(--border); padding:10px 14px; display:flex; justify-content:space-between; align-items:center; }
+    .btn-sm { padding:5px 12px; font-size:12px; }
+
+    /* HOW */
+    .how-section { padding:2rem 2rem 3rem; background:var(--bg2); }
+    .how-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:20px; margin-top:1.5rem; }
+    .how-step { text-align:center; padding:1.25rem 1rem; }
+    .step-num { width:36px; height:36px; border-radius:50%; background:var(--primary-l); color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:500; margin:0 auto 12px; }
+    .step-title { font-size:20px; font-weight:500; margin-bottom:6px; }
+    .step-desc { font-size:14px; color:var(--text2); line-height:1.5; }
+
+    /* FOOTER */
+    .footer { padding:1.25rem 2rem; border-top:0.5px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
+    .footer-text { font-size:13px; color:var(--text2); }
+
+    /* SKELETON */
+    .skeleton { background:linear-gradient(90deg,var(--bg2) 25%,var(--border) 50%,var(--bg2) 75%); background-size:200% 100%; animation:shimmer 1.2s infinite; border-radius:var(--radius); }
+    @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo" style="font-size:16px;font-weight:500;text-decoration:none;">
+    <div class="nav-logo-icon"><img src="img/STAR.jpeg" alt="EspacioFA" style="width:125%;height:125%;object-fit:contain;"></div>
+    <span style="color:var(--primary-h);">Espacio<span style="color:var(--primary-h);">FA</span></span>
+  </a>
+  <div class="nav-links" style="font-size:14px;">
+    <a href="catalogo.html">Espacios</a>
+    <a href="mis-reservas.html">Mis reservas</a>
+    <a href="#como-funciona">¿Cómo funciona?</a>
+  </div>
+  <select id="theme-select" style="background: var(--bg2); color: var(--text); border: 0.5px solid var(--border); padding: 4px 8px; border-radius: var(--radius); cursor: pointer; font-family: inherit; font-size: 12px;">
+    <option value="theme-dark">Modo Oscuro</option>
+    <option value="theme-light">Modo BUAP</option>
+    <option value="theme-faculty">Modo Esmeralda</option>
+  </select>
+  <div id="navbar-usuario" style="display:flex;gap:8px;align-items:center;">
+    <!-- Se llena con inicializarNavbar() -->
+    <a href="login.html" class="btn-outline">Iniciar sesión</a>
+    <a href="catalogo.html" class="btn-primary">Reservar ahora</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-tag"><i class="ti ti-calendar" style="font-size:12px;"></i> Reservas en tiempo real</div>
+  <h1>Reserva espacios de la facultad fácil y rápido</h1>
+  <p>Consulta disponibilidad y reserva salones, salas de juntas, auditorios y laboratorios desde cualquier lugar.</p>
+  <div class="hero-actions">
+    <a href="catalogo.html" class="btn-primary" style="padding:10px 24px;font-size:15px;">
+      <i class="ti ti-search"></i> Ver disponibilidad
+    </a>
+    <a href="#como-funciona" class="btn-outline" style="padding:10px 24px;font-size:15px;">¿Cómo funciona? ↗</a>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num" id="statTotal">—</div>
+    <div class="stat-label"><i class="ti ti-door" style="font-size:13px;vertical-align:-2px;"></i> Espacios totales</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" id="statDisp">—</div>
+    <div class="stat-label"><i class="ti ti-circle-check" style="font-size:13px;vertical-align:-2px;"></i> Disponibles hoy</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" id="statReservas">—</div>
+    <div class="stat-label"><i class="ti ti-users" style="font-size:13px;vertical-align:-2px;"></i> Reservas este mes</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">4</div>
+    <div class="stat-label"><i class="ti ti-category" style="font-size:13px;vertical-align:-2px;"></i> Tipos de espacio</div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="section-header">
+    <div class="section-title">Espacios disponibles</div>
+    <div class="filter-tabs">
+      <button class="tab active" onclick="filtrarTipo('',this)">Todos</button>
+      <button class="tab" onclick="filtrarTipo('salon',this)">Salones</button>
+      <button class="tab" onclick="filtrarTipo('sala',this)">Salas</button>
+      <button class="tab" onclick="filtrarTipo('auditorio',this)">Auditorio</button>
+      <button class="tab" onclick="filtrarTipo('laboratorio',this)">Labs</button>
+    </div>
+  </div>
+  <div class="spaces-grid" id="espaciosGrid">
+    <!-- Skeletons mientras carga -->
+    ${[1,2,3,4].map(() => `
+      <div class="space-card">
+        <div class="card-img skeleton" style="height:90px;border-radius:0;"></div>
+        <div class="card-body">
+          <div class="skeleton" style="height:10px;width:40%;margin-bottom:8px;"></div>
+          <div class="skeleton" style="height:14px;width:70%;margin-bottom:10px;"></div>
+          <div class="skeleton" style="height:10px;width:55%;margin-bottom:10px;"></div>
+          <div class="skeleton" style="height:22px;width:80px;border-radius:99px;"></div>
+        </div>
+      </div>
+    `).join('')}
+  </div>
+  <div style="text-align:center;margin-top:1.5rem;">
+    <a href="catalogo.html" class="btn-outline">Ver todos los espacios ↗</a>
+  </div>
+</section>
+
+<section class="how-section" id="como-funciona">
+  <div style="text-align:center;" class="section-title">¿Cómo funciona?</div>
+  <div class="how-grid">
+    <div class="how-step"><div class="step-num">1</div><div class="step-title">Busca un espacio</div><div class="step-desc">Filtra por tipo, capacidad o fecha y ve la disponibilidad al instante.</div></div>
+    <div class="how-step"><div class="step-num">2</div><div class="step-title">Elige fecha y hora</div><div class="step-desc">Selecciona el horario que necesitas directamente desde el calendario.</div></div>
+    <div class="how-step"><div class="step-num">3</div><div class="step-title">Confirma tu reserva</div><div class="step-desc">Llena un breve formulario con el motivo y confirma en segundos.</div></div>
+    <div class="how-step"><div class="step-num">4</div><div class="step-title">Recibe tu folio</div><div class="step-desc">Obtén un folio de confirmación que puedes consultar en cualquier momento.</div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-text">© 2026 Facultad de Administración BUAP — EspacioFA</div>
+  <div style="display:flex;gap:16px;">
+    <span style="font-size:13px;color:var(--text2);">Términos de uso</span>
+    <span style="font-size:13px;color:var(--text2);">Soporte</span>
+  </div>
+</footer>
+
+<script src="js/auth.js"></script>
+<script>
+  inicializarNavbar();
+
+  const ICONOS = {
+    salon:       { bg:'#E6F1FB', color:'#378ADD', icon:'ti-school' },
+    sala:        { bg:'#E1F5EE', color:'#1D9E75', icon:'ti-presentation' },
+    auditorio:   { bg:'#EEEDFE', color:'#7F77DD', icon:'ti-microphone' },
+    laboratorio: { bg:'#FAEEDA', color:'#BA7517', icon:'ti-device-desktop' },
+  };
+
+  let todosEspacios = [];
+
+  async function cargarEspacios() {
+    try {
+      todosEspacios = await API.getEspacios();
+      // Stats
+      document.getElementById('statTotal').textContent = todosEspacios.length;
+      document.getElementById('statDisp').textContent  = todosEspacios.filter(e => e.estado === 'disponible').length;
+      // Mostrar solo los primeros 8
+      renderEspacios(todosEspacios.slice(0, 8));
+    } catch (e) {
+      document.getElementById('espaciosGrid').innerHTML =
+        '<p style="color:var(--text2);font-size:13px;">No se pudieron cargar los espacios. Verifica que el servidor esté corriendo.</p>';
+    }
+  }
+
+  async function cargarStats() {
+    try {
+      if (estaAutenticado() && esAdmin()) {
+        const reporte = await API.reporteGeneral();
+        document.getElementById('statReservas').textContent = reporte.total_reservas;
+      } else {
+        document.getElementById('statReservas').textContent = '—';
+      }
+    } catch(e) {}
+  }
+
+  function imgEspacio(e) {
+    return 'img/espacios/' + e.nombre.replace(/\s+/g, '_') + '.png';
+  }
+  function onImgError(img, edificio) {
+    const fallback = 'img/espacios/' + edificio.replace(/\s+/g, '_') + '.png';
+    if (img.src.includes(fallback)) {
+      img.style.display = 'none';
+      img.nextElementSibling.style.display = 'flex';
+    } else {
+      img.src = fallback;
+    }
+  }
+  
+  function renderEspacios(lista) {
+    const grid = document.getElementById('espaciosGrid');
+    if (!lista.length) {
+      grid.innerHTML = '<p style="color:var(--text2);font-size:13px;">No hay espacios disponibles con ese filtro.</p>';
+      return;
+    }
+    grid.innerHTML = lista.map(e => {
+      const cfg = ICONOS[e.tipo] || ICONOS.salon;
+      const badge = e.estado === 'disponible'
+        ? '<span class="badge badge-disp">Disponible</span>'
+        : e.estado === 'ocupado'
+        ? '<span class="badge badge-ocup">Ocupado</span>'
+        : '<span class="badge badge-mant">Mantenimiento</span>';
+      const btnAccion = e.estado === 'disponible'
+        ? `<a href="reserva.html?id=${e.id}" class="btn-primary btn-sm">Reservar</a>`
+        : `<a href="detalle.html?id=${e.id}" class="btn-outline btn-sm">Ver horarios</a>`;
+      return `
+        <div class="space-card" onclick="window.location='detalle.html?id=${e.id}'">
+          <div class="card-img" style="background:${cfg.bg};overflow:hidden;position:relative;">
+            <img src="${imgEspacio(e)}"
+                 onerror="onImgError(this,'${e.edificio}')"
+                 style="width:100%;height:100%;object-fit:cover;display:block;"
+                 alt="${e.nombre}">
+            <div style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:${cfg.bg};">
+              <i class="ti ${cfg.icon}" style="font-size:38px;color:${cfg.color};"></i>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-type">${e.tipo}</div>
+            <div class="card-name">${e.nombre}</div>
+            <div class="card-meta">
+              <span><i class="ti ti-users" style="font-size:12px;vertical-align:-1px;"></i> ${e.capacidad} personas</span>
+              <span><i class="ti ti-map-pin" style="font-size:12px;vertical-align:-1px;"></i> ${e.edificio}</span>
+            </div>
+            ${badge}
+          </div>
+          <div class="card-footer-row">
+            <span style="font-size:12px;color:var(--text2);">Cap. ${e.capacidad}</span>
+            ${btnAccion}
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function filtrarTipo(tipo, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    const filtrados = tipo
+      ? todosEspacios.filter(e => e.tipo === tipo).slice(0, 8)
+      : todosEspacios.slice(0, 8);
+    renderEspacios(filtrados);
+  }
+
+  cargarEspacios();
+  cargarStats();
+  // Lógica para control y persistencia de Temas visuales
+  function inicializarTemas() {
+    const selectorTema = document.getElementById('theme-select');
+    // Leer si ya existe un tema preferido guardado; si no, dejar el oscuro por defecto
+    const temaGuardado = localStorage.getItem('tema-preferido') || 'theme-dark';
+    
+    // Aplicar al body
+    document.body.className = temaGuardado;
+    if (selectorTema) {
+      selectorTema.value = temaGuardado;
+    }
+
+    // Escuchar cambios en el selector
+    if (selectorTema) {
+      selectorTema.addEventListener('change', (e) => {
+        const nuevoTema = e.target.value;
+        document.body.className = nuevoTema;
+        localStorage.setItem('tema-preferido', nuevoTema);
+      });
+    }
+  }
+
+  // Ejecutar al cargar la página
+  inicializarTemas();
+</script>
+</body>
+</html>

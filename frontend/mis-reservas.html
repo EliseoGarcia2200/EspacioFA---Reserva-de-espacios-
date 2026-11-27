@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis reservas — EspacioFA</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gill+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+   <link rel="icon" type="image/jpeg" href="img/STAR.jpeg">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body, body.theme-dark {
+      --bg: #091426; 
+      --bg2: #230c2d; 
+      --border: #b56cb8; 
+      --text: #a1f4ff; 
+      --text2: #cae2ed; 
+      --primary: #2d55e9;
+      --primary-h: #11caeb;
+      --primary-l: #4cc6ff;
+      --radius: 8px;
+    }
+
+    /* Tema Claro */
+    body.theme-light {
+      --bg: #ffffff;        /* Fondo principal blanco y limpio */
+      --bg2: #f4f6f9;       /* Fondo secundario (gris muy claro para tarjetas/stats) */
+      --border: #d2d9e1;    /* Bordes sutiles azulados/grises */
+      --text: #003b64;      /* Texto principal: Azul profundo institucional de la BUAP */
+      --text2: #50667a;     /* Texto secundario: Gris azulado legible */
+      --primary: #00568f;   /* Botones y acentos: Azul BUAP sólido */
+      --primary-h: #00aeef; /* Hover: Azul brillante/celeste de los enlaces de la página */
+      --primary-l: #e6f0f7; /* Fondos de etiquetas: Azul claro muy suave */
+      --radius: 8px;
+    }
+
+    /* Tema esmeralda  */
+    body.theme-faculty {
+      --bg: #061413;         /* Fondo verde oscuro profundo nocturno */
+  --bg2: #0b2420;        /* Bloques de estadísticas y secciones oscuras */
+  --border: #14463e;     /* Bordes en verde pino */
+  --text: #34d399;       /* Texto principal en verde esmeralda brillante */
+  --text2: #a7f3d0;      /* Texto secundario en tono menta suave */
+  --primary: #059669;    /* Botones principales en verde sólido */
+  --primary-h: #10b981;  /* Hover iluminado */
+  --primary-l: #064e3b;  /* Fondo de etiquetas en verde bosque */
+  --radius: 8px;
+      
+      
+}
+    body { font-family:'Gill Sans', sans-serif; background:var(--bg2); color:var(--text); }
+
+    .nav { display:flex; align-items:center; justify-content:space-between; padding:0.875rem 2rem; border-bottom:0.5px solid var(--border); background:var(--bg2); position:sticky; top:0; z-index:100; }
+    .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .nav-logo-icon { width:32px; height:32px; border-radius:var(--radius); background:var(--primary); display:flex; align-items:center; justify-content:center; }
+    .nav-links { display:flex; gap:20px; align-items:center; }
+    .nav-links a { font-size:18px; color:var(--text2); text-decoration:none; }
+    .nav-links a.active { color:var(--primary); font-weight:500; }
+    .btn-primary { background:var(--primary); color:#E6F1FB; border:none; padding:7px 16px; border-radius:var(--radius); font-size:13px; cursor:pointer; font-weight:500; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+    .btn-primary:hover { background:var(--primary-h); }
+    .btn-outline { background:transparent; color:var(--text); border:0.5px solid var(--border); padding:7px 16px; border-radius:var(--radius); font-size:13px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+    .btn-outline:hover { background:var(--bg); }
+    .btn-danger { background:transparent; color:var(--error); border:0.5px solid #F7C1C1; padding:5px 10px; border-radius:var(--radius); font-size:12px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; }
+    .btn-danger:hover { background:var(--error-bg); }
+    .btn-sm { padding:5px 10px; font-size:17px; }
+
+    .page-wrap { padding:1.5rem 2rem 2rem; max-width:900px; margin:0 auto; }
+
+    .stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:1.25rem; }
+    @media(max-width:600px){ .stats-row { grid-template-columns:repeat(2,1fr); } }
+    .stat-box { background:var(--bg); border-radius:var(--radius); padding:12px 14px; border:0.5px solid var(--border); }
+    .stat-num { font-size:22px; font-weight:500; }
+    .stat-lbl { font-size:15px; color:var(--text2); margin-top:2px; }
+
+    .toolbar { display:flex; gap:10px; align-items:center; margin-bottom:1.25rem; flex-wrap:wrap; }
+    .search-wrap { position:relative; flex:1; min-width:160px; }
+    .search-wrap i { position:absolute; left:10px; top:50%; transform:translateY(-50%); font-size:15px; color:var(--text2); pointer-events:none; }
+    .search-wrap input { width:100%; padding:7px 10px 7px 32px; border:0.5px solid var(--border); border-radius:var(--radius); background:var(--bg); font-size:13px; color:var(--text); }
+    .search-wrap input:focus { outline:none; border-color:var(--primary); }
+    select { padding:7px 10px; border:0.5px solid var(--border); border-radius:var(--radius); font-size:16px; color:var(--text); background:var(--bg); cursor:pointer; }
+
+    .tabs { display:flex; gap:4px; border-bottom:0.5px solid var(--border); margin-bottom:1.25rem; }
+    .tab { font-size:13px; padding:8px 14px; border:none; background:transparent; color:var(--text2); cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-0.5px; }
+    .tab.active { color:var(--primary); border-bottom-color:var(--primary); font-weight:500; }
+    .tab-cnt { background:var(--bg2); padding:1px 7px; border-radius:99px; font-size:11px; margin-left:4px; }
+
+    .reserva-card { background:var(--bg); border:0.5px solid var(--border); border-radius:12px; margin-bottom:12px; overflow:hidden; transition:border-color .15s; }
+    .reserva-card:hover { border-color:var(--border); }
+    .card-top { display:flex; align-items:center; gap:14px; padding:14px 16px; }
+    .space-icon { width:44px; height:44px; border-radius:var(--radius); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .card-info { flex:1; min-width:0; }
+    .card-name { font-size:16px; font-weight:500; margin-bottom:3px; }
+    .card-meta { font-size:14px; color:var(--text2); display:flex; gap:12px; flex-wrap:wrap; }
+    .card-meta span { display:flex; align-items:center; gap:4px; }
+    .card-right { display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex-shrink:0; }
+    .badge { font-size:14px; padding:3px 10px; border-radius:99px; font-weight:500; white-space:nowrap; }
+    .badge-pendiente  { background:#FAEEDA; color:#854F0B; }
+    .badge-confirmada { background:#EAF3DE; color:#3B6D11; }
+    .badge-cancelada  { background:#FCEBEB; color:#A32D2D; }
+    .badge-completada { background:var(--primary-l); color:#0C447C; }
+    .folio { font-size:15px; color:var(--text2); }
+    .card-bottom { border-top:0.5px solid var(--border); padding:10px 16px; display:flex; align-items:center; justify-content:space-between; background:var(--bg2); }
+    .card-bottom-info { font-size:15px; color:var(--text2); display:flex; align-items:center; gap:6px; }
+    .card-recursos { margin-top:6px; display:flex; flex-wrap:wrap; align-items:center; gap:4px; font-size:13px; color:var(--text2); }
+    .recurso-chip { display:inline-block; font-size:13px; padding:2px 9px; border-radius:99px; border:0.5px solid var(--border); color:var(--text2); white-space:nowrap; }
+    .card-actions { display:flex; gap:8px; }
+
+    .empty-state { text-align:center; padding:3rem 1rem; color:var(--text2); }
+    .empty-state i { font-size:40px; display:block; margin-bottom:12px; }
+
+    .skeleton { background:linear-gradient(90deg,var(--bg2) 25%,var(--border) 50%,var(--bg2) 75%); background-size:200% 100%; animation:shimmer 1.2s infinite; border-radius:var(--radius); }
+    @keyframes shimmer { 0%{background-position:200% 0}100%{background-position:-200% 0} }
+
+    /* MODAL CANCELAR */
+    .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.4); align-items:center; justify-content:center; z-index:999; }
+    .modal-overlay.show { display:flex; }
+    .modal { background:var(--bg); border-radius:12px; border:0.5px solid var(--border); padding:1.5rem; max-width:320px; width:90%; text-align:center; }
+    .modal-icon { width:46px; height:46px; border-radius:50%; background:var(--error-bg); display:flex; align-items:center; justify-content:center; margin:0 auto 12px; }
+    .spinner { width:14px; height:14px; border:2px solid rgba(255,255,255,.3); border-top-color:white; border-radius:50%; animation:spin .6s linear infinite; display:none; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon"><img src="img/STAR.jpeg" alt="EspacioFA" style="width:125%;height:125%;object-fit:contain;"></div>
+    <span style="color:var(--primary-h);">Espacio<span style="color:var(--primary-h);">FA</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Inicio</a>
+    <a href="catalogo.html">Espacios</a>
+    <a href="mis-reservas.html" class="active">Mis reservas</a>
+  </div>
+  <select id="theme-select" style="background: var(--bg2); color: var(--text); border: 0.5px solid var(--border); padding: 4px 8px; border-radius: var(--radius); cursor: pointer; font-family: inherit; font-size: 12px;">
+      <option value="theme-dark">Modo Oscuro</option>
+      <option value="theme-light">Modo BUAP</option>
+      <option value="theme-faculty">Modo Esmeralda</option>
+    </select>
+  <div id="navbar-usuario"></div>
+</nav>
+
+<div class="page-wrap">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:10px;">
+    <div>
+      <h1 style="font-size:20px;font-weight:500;margin-bottom:3px;">Mis reservas</h1>
+      <p style="font-size:13px;color:var(--text2);">Historial y estado de todas tus solicitudes</p>
+    </div>
+    <a href="catalogo.html" class="btn-primary">
+      <i class="ti ti-plus"></i> Nueva reserva
+    </a>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row" id="statsRow">
+    <div class="stat-box"><div class="stat-num skeleton" style="height:28px;width:40px;">&nbsp;</div><div class="stat-lbl">Total</div></div>
+    <div class="stat-box"><div class="stat-num skeleton" style="height:28px;width:40px;">&nbsp;</div><div class="stat-lbl">Confirmadas</div></div>
+    <div class="stat-box"><div class="stat-num skeleton" style="height:28px;width:40px;">&nbsp;</div><div class="stat-lbl">Pendientes</div></div>
+    <div class="stat-box"><div class="stat-num skeleton" style="height:28px;width:40px;">&nbsp;</div><div class="stat-lbl">Canceladas</div></div>
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <div class="search-wrap">
+      <i class="ti ti-search"></i>
+      <input type="text" id="searchInput" placeholder="Buscar por espacio o folio..." oninput="applyFilters()">
+    </div>
+    <select id="statusFil" onchange="applyFilters()">
+      <option value="">Todos los estados</option>
+      <option value="confirmada">Confirmada</option>
+      <option value="pendiente">Pendiente</option>
+      <option value="completada">Completada</option>
+      <option value="cancelada">Cancelada</option>
+    </select>
+    <button class="btn-outline" style="font-size:15px;" onclick="resetFiltros()">
+      <i class="ti ti-refresh" style="font-size:15px;"></i> Limpiar
+    </button>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="setTab('todas',this)">Todas <span class="tab-cnt" id="cTodas">—</span></button>
+    <button class="tab" onclick="setTab('proximas',this)">Próximas <span class="tab-cnt" id="cProx">—</span></button>
+    <button class="tab" onclick="setTab('pasadas',this)">Pasadas <span class="tab-cnt" id="cPas">—</span></button>
+  </div>
+
+  <!-- LISTA -->
+  <div id="listaContainer">
+    <!-- skeletons -->
+    <div class="reserva-card"><div class="card-top"><div class="space-icon skeleton"></div><div class="card-info"><div class="skeleton" style="height:14px;width:55%;margin-bottom:6px;"></div><div class="skeleton" style="height:11px;width:75%;"></div></div></div></div>
+    <div class="reserva-card"><div class="card-top"><div class="space-icon skeleton"></div><div class="card-info"><div class="skeleton" style="height:14px;width:55%;margin-bottom:6px;"></div><div class="skeleton" style="height:11px;width:75%;"></div></div></div></div>
+    <div class="reserva-card"><div class="card-top"><div class="space-icon skeleton"></div><div class="card-info"><div class="skeleton" style="height:14px;width:55%;margin-bottom:6px;"></div><div class="skeleton" style="height:11px;width:75%;"></div></div></div></div>
+  </div>
+
+  <div id="emptyState" style="display:none;" class="empty-state">
+    <i class="ti ti-calendar-off"></i>
+    <div style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:6px;">Sin reservas</div>
+    <div style="font-size:13px;margin-bottom:16px;">No hay resultados con los filtros actuales.</div>
+    <a href="catalogo.html" class="btn-primary">Hacer una reserva ↗</a>
+  </div>
+</div>
+
+<!-- MODAL CANCELAR -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-icon"><i class="ti ti-alert-triangle" style="font-size:22px;color:var(--error);"></i></div>
+    <h3 style="font-size:16px;font-weight:500;margin-bottom:6px;">¿Cancelar reserva?</h3>
+    <p style="font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:1.25rem;">Esta acción no se puede deshacer. El espacio quedará libre para otros usuarios.</p>
+    <div style="display:flex;gap:10px;justify-content:center;">
+      <button class="btn-outline" onclick="cerrarModal()">No, mantener</button>
+      <button id="confirmarCancelBtn" style="background:var(--error);color:#fff;border:none;padding:7px 16px;border-radius:var(--radius);font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;" onclick="confirmarCancelacion()">
+        <div class="spinner" id="cancelSpinner"></div>
+        <span id="cancelBtnText">Sí, cancelar</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/temas.js"></script>
+<script>
+  requireAuth();
+  inicializarNavbar();
+
+  // ── Recursos adicionales ───────────────────────────────────────────────────
+  // Si agregas un recurso nuevo en reserva.html, puedes añadirlo aquí para ver
+  // su nombre bonito. Si no, se muestra su "value" tal cual.
+  const RECURSOS_ETIQUETAS = {
+    audio: 'Equipo de audio', microfono: 'Micrófono inalámbrico', laptop: 'Laptop institucional',
+    sillas: 'Sillas extra', camara: 'Cámara de video', proyector_portatil: 'Proyector portátil',
+    extension_electrica: 'Extensión eléctrica', atril: 'Atril o podio', apuntador: 'Apuntador láser',
+    adaptador_hdmi: 'Adaptador HDMI / VGA', mesas: 'Mesas extra',
+  };
+  const escHTML = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // Acepta una lista, un texto JSON, null o basura: nunca falla
+  function nombresRecursos(valor) {
+    let datos = valor;
+    if (typeof valor === 'string') { try { datos = JSON.parse(valor); } catch (e) { datos = []; } }
+    if (!Array.isArray(datos)) return [];
+    return datos.map(k => RECURSOS_ETIQUETAS[k] || String(k).replace(/_/g, ' '));
+  }
+
+  const ICONOS = {
+    salon:       { bg:'#E6F1FB', color:'#378ADD', icon:'ti-school' },
+    sala:        { bg:'#E1F5EE', color:'#1D9E75', icon:'ti-presentation' },
+    auditorio:   { bg:'#EEEDFE', color:'#7F77DD', icon:'ti-microphone' },
+    laboratorio: { bg:'#FAEEDA', color:'#BA7517', icon:'ti-device-desktop' },
+  };
+  const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const BADGE = {
+    pendiente:  'badge-pendiente',
+    confirmada: 'badge-confirmada',
+    cancelada:  'badge-cancelada',
+    completada: 'badge-completada',
+  };
+  const LABEL = {
+    pendiente:'Pendiente aprobación', confirmada:'Confirmada',
+    cancelada:'Cancelada', completada:'Completada'
+  };
+
+  let todasReservas = [];
+  let tabActual = 'todas';
+  let pendingCancelId = null;
+
+  async function cargarReservas() {
+    try {
+      todasReservas = await API.misReservas();
+      renderStats();
+      applyFilters();
+    } catch(e) {
+      document.getElementById('listaContainer').innerHTML =
+        `<div class="empty-state"><i class="ti ti-wifi-off" style="font-size:40px;display:block;margin-bottom:12px;"></i>
+         <div style="font-size:15px;font-weight:500;color:var(--text);margin-bottom:6px;">Error de conexión</div>
+         <div style="font-size:13px;">Verifica que el servidor esté corriendo.</div></div>`;
+    }
+  }
+
+  function renderStats() {
+    const total      = todasReservas.length;
+    const confirmadas = todasReservas.filter(r=>r.estado==='confirmada').length;
+    const pendientes  = todasReservas.filter(r=>r.estado==='pendiente').length;
+    const canceladas  = todasReservas.filter(r=>r.estado==='cancelada').length;
+    const hoy = new Date(); hoy.setHours(0,0,0,0);
+    const proximas = todasReservas.filter(r => new Date(r.fecha) >= hoy && r.estado !== 'cancelada').length;
+    const pasadas  = todasReservas.filter(r => new Date(r.fecha) < hoy || r.estado === 'completada' || r.estado === 'cancelada').length;
+
+    document.getElementById('statsRow').innerHTML = `
+      <div class="stat-box"><div class="stat-num">${total}</div><div class="stat-lbl"><i class="ti ti-calendar" style="font-size:12px;vertical-align:-1px;"></i> Total</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:#3B6D11;">${confirmadas}</div><div class="stat-lbl"><i class="ti ti-circle-check" style="font-size:12px;vertical-align:-1px;"></i> Confirmadas</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:#854F0B;">${pendientes}</div><div class="stat-lbl"><i class="ti ti-clock" style="font-size:12px;vertical-align:-1px;"></i> Pendientes</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:var(--error);">${canceladas}</div><div class="stat-lbl"><i class="ti ti-x" style="font-size:12px;vertical-align:-1px;"></i> Canceladas</div></div>`;
+
+    document.getElementById('cTodas').textContent = total;
+    document.getElementById('cProx').textContent  = proximas;
+    document.getElementById('cPas').textContent   = pasadas;
+  }
+
+  function applyFilters() {
+    const q      = document.getElementById('searchInput').value.toLowerCase();
+    const estado = document.getElementById('statusFil').value;
+    const hoy    = new Date(); hoy.setHours(0,0,0,0);
+
+    let lista = todasReservas.filter(r => {
+      const matchTab = tabActual === 'todas'
+        ? true
+        : tabActual === 'proximas'
+        ? (new Date(r.fecha) >= hoy && r.estado !== 'cancelada')
+        : (new Date(r.fecha) < hoy || r.estado === 'completada' || r.estado === 'cancelada');
+      const nombre  = r.espacio?.nombre || '';
+      const matchQ  = !q || nombre.toLowerCase().includes(q) || r.folio.toLowerCase().includes(q) || r.motivo.toLowerCase().includes(q);
+      const matchS  = !estado || r.estado === estado;
+      return matchTab && matchQ && matchS;
+    });
+
+    renderLista(lista);
+  }
+
+  function renderLista(lista) {
+    const cont  = document.getElementById('listaContainer');
+    const empty = document.getElementById('emptyState');
+    if (!lista.length) { cont.innerHTML=''; empty.style.display='block'; return; }
+    empty.style.display = 'none';
+
+    cont.innerHTML = lista.map(r => {
+      const tipo = r.espacio?.tipo || 'salon';
+      const cfg  = ICONOS[tipo] || ICONOS.salon;
+      const [y,m,d] = r.fecha.split('-');
+      const fechaStr = `${parseInt(d)} ${MESES[parseInt(m)-1]} ${y}`;
+      const canCancel = r.estado === 'confirmada' || r.estado === 'pendiente';
+      const isOld     = r.estado === 'completada' || r.estado === 'cancelada';
+      const recursos  = nombresRecursos(r.recursos_extra);
+
+      return `
+        <div class="reserva-card" id="card-${r.id}">
+          <div class="card-top">
+            <div class="space-icon" style="background:${cfg.bg};">
+              <i class="ti ${cfg.icon}" style="font-size:22px;color:${cfg.color};"></i>
+            </div>
+            <div class="card-info">
+              <div class="card-name">${escHTML(r.espacio?.nombre || 'Espacio #'+r.espacio_id)}</div>
+              <div class="card-meta">
+                <span><i class="ti ti-calendar"></i>${fechaStr}</span>
+                <span><i class="ti ti-clock"></i>${r.hora_inicio.slice(0,5)} – ${r.hora_fin.slice(0,5)}</span>
+                <span><i class="ti ti-map-pin"></i>${r.espacio?.edificio || '—'}</span>
+                <span><i class="ti ti-users"></i>${r.num_asistentes} personas</span>
+              </div>
+              ${recursos.length ? `<div class="card-recursos"><i class="ti ti-tool"></i> Recursos: ${recursos.map(n => `<span class="recurso-chip">${escHTML(n)}</span>`).join('')}</div>` : ''}
+            </div>
+            <div class="card-right">
+              <span class="badge ${BADGE[r.estado]}">${LABEL[r.estado]}</span>
+              <span class="folio">Folio: ${r.folio}</span>
+            </div>
+          </div>
+          <div class="card-bottom">
+            <div class="card-bottom-info">
+              <i class="ti ti-clipboard-text" style="font-size:14px;"></i>${escHTML(r.motivo)}
+            </div>
+            <div class="card-actions">
+              ${!isOld ? `<a href="detalle.html?id=${r.espacio_id}" class="btn-outline btn-sm">Ver espacio ↗</a>` : ''}
+              ${r.estado === 'completada' ? `<a href="detalle.html?id=${r.espacio_id}" class="btn-outline btn-sm">Dejar reseña ↗</a>` : ''}
+              ${canCancel ? `<button class="btn-danger" onclick="pedirCancelacion(${r.id})"><i class="ti ti-x" style="font-size:12px;"></i>Cancelar</button>` : ''}
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function setTab(t, el) {
+    tabActual = t;
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    applyFilters();
+  }
+
+  function resetFiltros() {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('statusFil').value   = '';
+    applyFilters();
+  }
+
+  // ── CANCELACIÓN ──────────────────────────────────────────────────────────────
+  function pedirCancelacion(id) {
+    pendingCancelId = id;
+    document.getElementById('modalOverlay').classList.add('show');
+  }
+
+  function cerrarModal() {
+    document.getElementById('modalOverlay').classList.remove('show');
+    pendingCancelId = null;
+  }
+
+  async function confirmarCancelacion() {
+    if (!pendingCancelId) return;
+    const btn     = document.getElementById('confirmarCancelBtn');
+    const spinner = document.getElementById('cancelSpinner');
+    const text    = document.getElementById('cancelBtnText');
+    btn.disabled = true; spinner.style.display='block'; text.textContent = 'Cancelando...';
+
+    try {
+      await API.actualizarEstadoReserva(pendingCancelId, 'cancelada');
+      const r = todasReservas.find(x => x.id === pendingCancelId);
+      if (r) r.estado = 'cancelada';
+      cerrarModal();
+      renderStats();
+      applyFilters();
+    } catch(e) {
+      text.textContent = 'Error, intenta de nuevo';
+    } finally {
+      btn.disabled = false; spinner.style.display='none';
+    }
+  }
+
+  cargarReservas();
+</script>
+</body>
+</html>

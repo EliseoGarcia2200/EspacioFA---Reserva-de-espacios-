@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle — EspacioFA</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gill+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+   <link rel="icon" type="image/jpeg" href="img/STAR.jpeg">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body, body.theme-dark {
+      --bg: #091426; 
+      --bg2: #230c2d; 
+      --border: #b56cb8; 
+      --text: #a1f4ff; 
+      --text2: #cae2ed; 
+      --primary: #2d55e9;
+      --primary-h: #11caeb;
+      --primary-l: #4cc6ff;
+      --radius: 8px;
+    }
+
+    /* Tema Claro */
+    body.theme-light {
+      --bg: #ffffff;        /* Fondo principal blanco y limpio */
+      --bg2: #f4f6f9;       /* Fondo secundario (gris muy claro para tarjetas/stats) */
+      --border: #d2d9e1;    /* Bordes sutiles azulados/grises */
+      --text: #003b64;      /* Texto principal: Azul profundo institucional de la BUAP */
+      --text2: #50667a;     /* Texto secundario: Gris azulado legible */
+      --primary: #00568f;   /* Botones y acentos: Azul BUAP sólido */
+      --primary-h: #00aeef; /* Hover: Azul brillante/celeste de los enlaces de la página */
+      --primary-l: #e6f0f7; /* Fondos de etiquetas: Azul claro muy suave */
+      --radius: 8px;
+    }
+
+    /* Tema esmeralda  */
+    body.theme-faculty {
+      --bg: #061413;         /* Fondo verde oscuro profundo nocturno */
+  --bg2: #0b2420;        /* Bloques de estadísticas y secciones oscuras */
+  --border: #14463e;     /* Bordes en verde pino */
+  --text: #34d399;       /* Texto principal en verde esmeralda brillante */
+  --text2: #a7f3d0;      /* Texto secundario en tono menta suave */
+  --primary: #059669;    /* Botones principales en verde sólido */
+  --primary-h: #10b981;  /* Hover iluminado */
+  --primary-l: #064e3b;  /* Fondo de etiquetas en verde bosque */
+  --radius: 8px;
+      
+      
+}
+    body { font-family:'Gill Sans', sans-serif; background:var(--bg); color:var(--text); }
+
+    .nav { display:flex; align-items:center; justify-content:space-between; padding:0.875rem 2rem; border-bottom:0.5px solid var(--border); background:var(--bg2); position:sticky; top:0; z-index:100; }
+    .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .nav-logo-icon { width:32px; height:32px; border-radius:var(--radius); background:var(--primary); display:flex; align-items:center; justify-content:center; }
+    .breadcrumb { display:flex; align-items:center; gap:6px; font-size:18px; color:var(--text2); }
+    .breadcrumb a { color:var(--primary); text-decoration:none; }
+    .btn-primary { background:var(--primary); color:#E6F1FB; border:none; padding:9px 20px; border-radius:var(--radius); font-size:14px; cursor:pointer; font-weight:500; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+    .btn-primary:hover { background:var(--primary-h); }
+    .btn-outline { background:transparent; color:var(--text); border:0.5px solid var(--border); padding:9px 20px; border-radius:var(--radius); font-size:14px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+    .btn-outline:hover { background:var(--bg2); }
+
+    .page-wrap { padding:1.5rem 1rem 1rem; max-width:1000px; margin:0 auto; }
+    .top-bar { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:1rem; flex-wrap:wrap; gap:10px; }
+    .badge { font-size:12px; padding:3px 10px; border-radius:99px; font-weight:500; }
+    .badge-disp { background:#EAF3DE; color:#3B6D11; }
+    .badge-ocup { background:#FCEBEB; color:#A32D2D; }
+    .badge-mant { background:#FAEEDA; color:#854F0B; }
+
+    .hero-img { width:100%; height:180px; border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:1.5rem; border:0.5px solid var(--border); }
+    .layout { display:grid; grid-template-columns:1fr 260px; gap:20px; align-items:start; }
+    @media(max-width:700px){ .layout { grid-template-columns:1fr; } }
+
+    .card { background:var(--bg); border:0.5px solid var(--border); border-radius:12px; overflow:hidden; margin-bottom:14px; }
+    .card-section { padding:1.1rem 1.25rem; border-bottom:0.5px solid var(--border); }
+    .card-section:last-child { border-bottom:none; }
+    .sec-title { font-size:17px; font-weight:500; margin-bottom:10px; display:flex; align-items:center; gap:7px; }
+    .sec-title i { font-size:18px; color:var(--primary); }
+
+    .meta-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .meta-item { display:flex; align-items:center; gap:8px; font-size:16px; color:var(--text2); }
+    .meta-item i { font-size:16px; }
+    .meta-item strong { color:var(--text); font-weight:500; }
+
+    .amenity-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; }
+    .amenity-item { display:flex; align-items:center; gap:8px; font-size:16px; padding:8px 10px; border:0.5px solid var(--border); border-radius:var(--radius); }
+    .amenity-item i { font-size:16px; color:var(--primary); }
+
+    .rules-list { list-style:none; }
+    .rules-list li { font-size:13px; color:var(--text2); padding:6px 0; border-bottom:0.5px solid var(--border); display:flex; align-items:flex-start; gap:8px; line-height:1.5; }
+    .rules-list li:last-child { border-bottom:none; }
+    .rules-list li i { font-size:15px; flex-shrink:0; margin-top:1px; }
+
+    /* CALENDARIO */
+    .cal-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+    .cal-title { font-size:13px; font-weight:500; }
+    .cal-nav { background:none; border:0.5px solid var(--border); border-radius:var(--radius); width:26px; height:26px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:14px; color:var(--text2); }
+    .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:2px; }
+    .cal-dow { font-size:10px; text-align:center; color:var(--text2); padding:2px 0; }
+    .cal-day { font-size:11px; text-align:center; padding:5px 2px; border-radius:var(--radius); cursor:pointer; }
+    .cal-day:hover:not(.past):not(.empty) { background:var(--bg2); }
+    .cal-day.today { font-weight:500; color:var(--primary); }
+    .cal-day.selected { background:var(--primary); color:#E6F1FB; }
+    .cal-day.past, .cal-day.empty { opacity:.35; pointer-events:none; }
+    .cal-day.has-reservas::after { content:''; display:block; width:4px; height:4px; border-radius:50%; background:#EF9F27; margin:1px auto 0; }
+    .slot-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin-top:10px; }
+    .slot { font-size:11px; text-align:center; padding:5px 3px; border:0.5px solid var(--border); border-radius:var(--radius); cursor:pointer; color:var(--text2); }
+    .slot.libre { color:#3B6D11; border-color:#C0DD97; background:#EAF3DE; }
+    .slot.ocupado { background:var(--bg2); opacity:.5; pointer-events:none; text-decoration:line-through; }
+
+    .review-item { padding:10px 0; border-bottom:0.5px solid var(--border); }
+    .review-item:last-child { border-bottom:none; }
+    .avatar { width:28px; height:28px; border-radius:50%; background:var(--primary-l); color:var(--primary); font-size:11px; font-weight:500; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .stars { color:#BA7517; font-size:13px; letter-spacing:1px; }
+
+    .progress-bar { height:6px; border-radius:99px; background:var(--bg2); margin-top:3px; }
+    .progress-fill { height:100%; border-radius:99px; background:var(--primary); }
+
+    .skeleton { background:linear-gradient(90deg,var(--bg2) 25%,var(--border) 50%,var(--bg2) 75%); background-size:200% 100%; animation:shimmer 1.2s infinite; border-radius:var(--radius); }
+    @keyframes shimmer { 0%{background-position:200% 0}100%{background-position:-200% 0} }
+    .hidden { display:none !important; }
+
+    .stat-box { background:var(--bg2); border-radius:var(--radius); padding:10px 12px; text-align:center; }
+    .stat-num { font-size:20px; font-weight:500; }
+    .stat-lbl { font-size:11px; color:var(--text2); margin-top:2px; }
+    .divider { height:0.5px; background:var(--border); margin:12px 0; }
+    .summary-row { display:flex; justify-content:space-between; font-size:13px; color:var(--text2); margin-bottom:6px; }
+    .summary-row span:last-child { color:var(--text); }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon"><img src="img/STAR.jpeg" alt="EspacioFA" style="width:125%;height:125%;object-fit:contain;"></div>
+    <span style="color:var(--primary-h);">Espacio<span style="color:var(--primary-h);">FA</span></span>
+  </a>
+  <div class="breadcrumb">
+    <a href="index.html">Inicio</a>
+    <i class="ti ti-chevron-right" style="font-size:16px;"></i>
+    <a href="catalogo.html">Espacios</a>
+    <i class="ti ti-chevron-right" style="font-size:13px;"></i>
+    
+    <span id="breadNombre" style="color:var(--text);">Cargando...</span>
+  </div>
+  <select id="theme-select" style="background: var(--bg2); color: var(--text); border: 0.5px solid var(--border); padding: 4px 8px; border-radius: var(--radius); cursor: pointer; font-family: inherit; font-size: 12px;">
+    <option value="theme-dark">Modo Oscuro</option>
+    <option value="theme-light">Modo BUAP</option>
+    <option value="theme-faculty">Modo Esmeralda</option>
+  </select>
+  <div id="navbar-usuario"></div>
+</nav>
+
+<div class="page-wrap">
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+        <h1 id="espacioNombre" style="font-size:22px;font-weight:500;" class="skeleton" style="width:200px;height:28px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</h1>
+        <span id="estadoBadge"></span>
+      </div>
+      <div id="espacioMeta" style="display:flex;gap:16px;font-size:13px;color:var(--text2);flex-wrap:wrap;"></div>
+    </div>
+    <div style="display:flex;gap:8px;" id="topActions"></div>
+  </div>
+
+  <!-- HERO IMG -->
+  <div class="hero-img" id="heroImg" style="background:var(--bg2);">
+    <i class="ti ti-photo" style="font-size:48px;color:var(--border);"></i>
+  </div>
+
+  <div class="layout">
+    <!-- IZQUIERDA -->
+    <div>
+      <div class="card" id="cardInfo">
+        <div class="card-section">
+          <div class="sec-title"><i class="ti ti-info-circle"></i>Información general</div>
+          <div class="meta-grid" id="metaGrid">
+            <div class="skeleton" style="height:20px;"></div>
+            <div class="skeleton" style="height:20px;"></div>
+            <div class="skeleton" style="height:20px;"></div>
+            <div class="skeleton" style="height:20px;"></div>
+          </div>
+          <p id="descripcion" style="font-size:16px;color:var(--text2);margin-top:12px;line-height:1.7;"></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-section">
+          <div class="sec-title"><i class="ti ti-tool"></i>Amenidades y equipamiento</div>
+          <div class="amenity-grid" id="amenidadesGrid">
+            <div class="skeleton" style="height:38px;"></div>
+            <div class="skeleton" style="height:38px;"></div>
+            <div class="skeleton" style="height:38px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-section">
+          <div class="sec-title"><i class="ti ti-list-check"></i>Políticas de uso</div>
+          <ul class="rules-list">
+            <li><i class="ti ti-clock" style="color:#a0f4d9;"></i>Reserva con mínimo 1 hora de anticipación.</li>
+            <li><i class="ti ti-hourglass" style="color:#b56cb8;"></i>Duración máxima de reserva: 4 horas consecutivas.</li>
+            <li><i class="ti ti-x" style="color:#A32D2D;"></i>No se permite consumo de alimentos dentro del espacio.</li>
+            <li><i class="ti ti-alert-triangle" style="color:#BA7517;"></i>Cancelación con al menos 30 minutos antes del inicio.</li>
+            <li><i class="ti ti-user" style="color:#e88b1a;"></i>Solo personal y alumnos con credencial vigente.</li>
+            <li><i class="ti ti-trash" style="color:#d7dd73;"></i>Dejar el espacio en las mismas condiciones encontradas.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" id="cardResenas">
+        <div class="card-section">
+          <div class="sec-title"><i class="ti ti-star"></i>Reseñas</div>
+          <div id="resenasContent" style="font-size:13px;color:var(--text2);">Cargando reseñas...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div>
+      <div class="card">
+        <div class="card-section">
+          <div class="sec-title"><i class="ti ti-calendar"></i>Disponibilidad</div>
+          <div class="cal-header">
+            <button class="cal-nav" onclick="prevMes()"><i class="ti ti-chevron-left"></i></button>
+            <span class="cal-title" id="calTitle"></span>
+            <button class="cal-nav" onclick="nextMes()"><i class="ti ti-chevron-right"></i></button>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div style="margin-top:8px;font-size:11px;color:var(--text2);display:flex;gap:12px;">
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--primary);margin-right:3px;vertical-align:-1px;"></span>Hoy</span>
+            <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#EF9F27;margin-right:3px;vertical-align:-1px;"></span>Con reservas</span>
+          </div>
+          <div style="margin-top:12px;">
+            <div style="font-size:12px;font-weight:500;margin-bottom:6px;" id="slotTitle">Selecciona una fecha</div>
+            <div class="slot-grid" id="slotGrid"></div>
+          </div>
+        </div>
+        <div class="card-section">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+            <div class="stat-box"><div class="stat-num" id="statOcup">—</div><div class="stat-lbl">Ocupación</div></div>
+            <div class="stat-box"><div class="stat-num" id="statResenas">—</div><div class="stat-lbl">Reseñas</div></div>
+          </div>
+          <a id="btnReservar" href="#" class="btn-primary" style="width:100%;justify-content:center;">
+            <i class="ti ti-calendar-plus"></i> Reservar este espacio
+          </a>
+          <div id="proxDisp" style="margin-top:8px;text-align:center;font-size:12px;color:var(--text2);"></div>
+        </div>
+      </div>
+
+      <div class="card" id="cardSimilares">
+        <div class="card-section">
+          <div class="sec-title"><i class="ti ti-layout-grid"></i>Espacios similares</div>
+          <div id="similaresGrid" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="skeleton" style="height:52px;border-radius:var(--radius);"></div>
+            <div class="skeleton" style="height:52px;border-radius:var(--radius);"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/temas.js"></script>
+<script>
+  inicializarNavbar();
+
+  const params   = new URLSearchParams(window.location.search);
+  const espacioId = parseInt(params.get('id'));
+  if (!espacioId) window.location.href = 'catalogo.html';
+
+  const ICONOS = {
+    salon:       { bg:'#E6F1FB', color:'#378ADD', icon:'ti-school' },
+    sala:        { bg:'#E1F5EE', color:'#1D9E75', icon:'ti-presentation' },
+    auditorio:   { bg:'#EEEDFE', color:'#7F77DD', icon:'ti-microphone' },
+    laboratorio: { bg:'#FAEEDA', color:'#BA7517', icon:'ti-device-desktop' },
+  };
+  const AMENIDAD_ICONS = {
+    proyector:'ti-device-tv', ac:'ti-wind', wifi:'ti-wifi',
+    videoconf:'ti-video', audio:'ti-volume', pizarron:'ti-chalkboard'
+  };
+  const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio',
+                 'Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const DIAS  = ['D','L','M','M','J','V','S'];
+
+  let espacio = null;
+  let cy = new Date().getFullYear(), cm = new Date().getMonth();
+  let selectedDate = null;
+
+  async function init() {
+    try {
+      espacio = await API.getEspacio(espacioId);
+      renderEspacio();
+      renderCal();
+      cargarResenas();
+      cargarSimilares();
+    } catch(e) {
+      document.querySelector('.page-wrap').innerHTML =
+        '<div style="text-align:center;padding:3rem;color:var(--text2);">No se encontró el espacio.<br><a href="catalogo.html" style="color:var(--primary);">← Volver al catálogo</a></div>';
+    }
+  }
+
+  function renderEspacio() {
+    const cfg = ICONOS[espacio.tipo] || ICONOS.salon;
+    // Hero
+    document.getElementById('heroImg').style.background = cfg.bg;
+    document.getElementById('heroImg').style.overflow = 'hidden';
+    document.getElementById('heroImg').style.padding = '0';
+    const nombreArchivo = espacio.nombre.replace(/\s+/g, '_');
+    const edificioArchivo = espacio.edificio.replace(/\s+/g, '_');
+    document.getElementById('heroImg').innerHTML = `
+      <img id="heroImgEl" src="img/espacios/${nombreArchivo}.png"
+           style="width:100%;height:100%;object-fit:cover;display:block;" alt="${espacio.nombre}">
+      <div id="heroImgFallback" style="display:none;width:100%;height:100%;align-items:center;justify-content:center;background:${cfg.bg};position:absolute;inset:0;">
+        <i class="ti ${cfg.icon}" style="font-size:72px;color:${cfg.color};opacity:.7;"></i>
+      </div>`;
+    document.getElementById('heroImg').style.position = 'relative';
+    document.getElementById('heroImgEl').onerror = function() {
+      const fallback = 'img/espacios/' + edificioArchivo + '.png';
+      if (this.src.includes(fallback)) {
+        this.style.display = 'none';
+        document.getElementById('heroImgFallback').style.display = 'flex';
+      } else {
+        this.src = fallback;
+      }
+    };
+    // Nombre y breadcrumb
+    document.getElementById('espacioNombre').textContent = espacio.nombre;
+    document.getElementById('espacioNombre').className = '';
+    document.getElementById('breadNombre').textContent  = espacio.nombre;
+    document.title = `${espacio.nombre} — EspacioFA`;
+    // Badge estado
+    const badges = { disponible:'badge-disp', ocupado:'badge-ocup', mantenimiento:'badge-mant' };
+    const labels  = { disponible:'Disponible', ocupado:'Ocupado', mantenimiento:'Mantenimiento' };
+    document.getElementById('estadoBadge').innerHTML =
+      `<span class="badge ${badges[espacio.estado]}">${labels[espacio.estado]}</span>`;
+    // Meta
+    document.getElementById('espacioMeta').innerHTML = `
+      <span><i class="ti ti-category" style="font-size:14px;vertical-align:-2px;margin-right:4px;"></i>${espacio.tipo}</span>
+      <span><i class="ti ti-map-pin" style="font-size:14px;vertical-align:-2px;margin-right:4px;"></i>${espacio.edificio}</span>
+      <span><i class="ti ti-users" style="font-size:14px;vertical-align:-2px;margin-right:4px;"></i>${espacio.capacidad} personas</span>
+    `;
+    // Botones top
+    const canReservar = espacio.estado === 'disponible';
+    document.getElementById('topActions').innerHTML = `
+      
+      ${canReservar
+        ? `<a href="reserva.html?id=${espacio.id}" class="btn-primary"><i class="ti ti-calendar-plus"></i>Reservar ↗</a>`
+        : `<button class="btn-outline" disabled style="opacity:.5;">No disponible</button>`}
+    `;
+    // Btn sidebar
+    const btnR = document.getElementById('btnReservar');
+    if (!canReservar) { btnR.style.opacity = '.5'; btnR.style.pointerEvents = 'none'; }
+    else btnR.href = `reserva.html?id=${espacio.id}`;
+    // Info general
+    document.getElementById('metaGrid').innerHTML = `
+      <div class="meta-item"><i class="ti ti-users"></i><span>Capacidad: <strong>${espacio.capacidad} personas</strong></span></div>
+      <div class="meta-item"><i class="ti ti-building"></i><span>Edificio: <strong>${espacio.edificio}</strong></span></div>
+      ${espacio.area_m2 ? `<div class="meta-item"><i class="ti ti-ruler"></i><span>Área: <strong>${espacio.area_m2} m²</strong></span></div>` : ''}
+      ${espacio.encargado ? `<div class="meta-item"><i class="ti ti-user-check"></i><span>Encargado: <strong>${espacio.encargado}</strong></span></div>` : ''}
+      <div class="meta-item"><i class="ti ti-clock"></i><span>Horario: <strong>07:00 – 21:00</strong></span></div>
+      <div class="meta-item"><i class="ti ti-door"></i><span>Acceso: <strong>Lun – Sáb</strong></span></div>
+    `;
+    if (espacio.descripcion)
+      document.getElementById('descripcion').textContent = espacio.descripcion;
+    // Amenidades
+    const amenidades = JSON.parse(espacio.amenidades || '[]');
+    document.getElementById('amenidadesGrid').innerHTML = amenidades.length
+      ? amenidades.map(a =>
+          `<div class="amenity-item"><i class="ti ${AMENIDAD_ICONS[a]||'ti-tool'}"></i>${a}</div>`
+        ).join('')
+      : '<span style="font-size:13px;color:var(--text2);">Sin amenidades registradas</span>';
+  }
+
+  async function cargarResenas() {
+    try {
+      const data = await API.getResenas(espacioId);
+      document.getElementById('statResenas').textContent = data.total;
+      if (data.promedio) document.getElementById('statOcup').textContent = data.promedio.toFixed(1) + '★';
+      const cont = document.getElementById('resenasContent');
+      if (!data.resenas.length) {
+        cont.innerHTML = '<span style="color:var(--text2);">Aún no hay reseñas para este espacio.</span>';
+        return;
+      }
+      cont.innerHTML = `
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px;">
+          <div style="text-align:center;">
+            <div style="font-size:32px;font-weight:500;">${data.promedio?.toFixed(1)||'—'}</div>
+            <div style="color:#BA7517;letter-spacing:1px;">★★★★★</div>
+            <div style="font-size:11px;color:var(--text2);margin-top:2px;">${data.total} reseñas</div>
+          </div>
+        </div>
+        ${data.resenas.slice(0,3).map(r => {
+          const iniciales = (r.usuario?.nombre||'U').split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
+          const estrellas = '★'.repeat(r.calificacion) + '☆'.repeat(5-r.calificacion);
+          return `<div class="review-item">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div class="avatar">${iniciales}</div>
+                <div>
+                  <div style="font-size:13px;font-weight:500;">${r.usuario?.nombre||'Usuario'}</div>
+                  <div style="font-size:11px;color:var(--text2);">${new Date(r.creado_en).toLocaleDateString('es-MX')}</div>
+                </div>
+              </div>
+              <span class="stars">${estrellas}</span>
+            </div>
+            ${r.comentario ? `<p style="font-size:12px;color:var(--text2);line-height:1.6;">${r.comentario}</p>` : ''}
+          </div>`;
+        }).join('')}`;
+    } catch(e) {
+      document.getElementById('resenasContent').innerHTML = '<span style="color:var(--text2);">No se pudieron cargar las reseñas.</span>';
+    }
+  }
+
+  
+
+  async function cargarSimilares() {
+    try {
+      const todos = await API.getEspacios({ tipo: espacio.tipo });
+      const similares = todos.filter(e => e.id !== espacioId).slice(0, 3);
+      const cfg = ICONOS[espacio.tipo] || ICONOS.salon;
+      const badges = { disponible:'badge-disp', ocupado:'badge-ocup', mantenimiento:'badge-mant' };
+      const labels  = { disponible:'Libre', ocupado:'Ocupado', mantenimiento:'Mant.' };
+      document.getElementById('similaresGrid').innerHTML = similares.length
+        ? similares.map(e => `
+            <div onclick="window.location='detalle.html?id=${e.id}'"
+                 style="display:flex;align-items:center;gap:10px;padding:8px;border:0.5px solid var(--border);border-radius:var(--radius);cursor:pointer;">
+              <div style="width:36px;height:36px;background:${cfg.bg};border-radius:var(--radius);overflow:hidden;flex-shrink:0;position:relative;">
+                <img src="img/espacios/${e.nombre.replace(/\s+/g,'_')}.png"
+                     onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                     style="width:100%;height:100%;object-fit:cover;" alt="${e.nombre}">
+                <div style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:${cfg.bg};">
+                  <i class="ti ${cfg.icon}" style="font-size:18px;color:${cfg.color};"></i>
+                </div>
+              </div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:13px;font-weight:500;">${e.nombre}</div>
+                <div style="font-size:11px;color:var(--text2);">${e.capacidad} personas · ${e.edificio}</div>
+              </div>
+              <span class="badge ${badges[e.estado]}" style="font-size:10px;">${labels[e.estado]}</span>
+            </div>`)
+          .join('')
+        : '<span style="font-size:13px;color:var(--text2);">No hay espacios similares.</span>';
+    } catch(e) {}
+  }
+
+  // ── CALENDARIO ────────────────────────────────────────────────────────────
+  function renderCal() {
+    const today = new Date();
+    document.getElementById('calTitle').textContent = `${MESES[cm]} ${cy}`;
+    const grid = document.getElementById('calGrid');
+    grid.innerHTML = '';
+    DIAS.forEach(d => {
+      const el = document.createElement('div');
+      el.className = 'cal-dow'; el.textContent = d; grid.appendChild(el);
+    });
+    const first = new Date(cy, cm, 1).getDay();
+    for (let i = 0; i < first; i++) {
+      const el = document.createElement('div'); el.className = 'cal-day empty'; grid.appendChild(el);
+    }
+    const dim = new Date(cy, cm+1, 0).getDate();
+    for (let d = 1; d <= dim; d++) {
+      const el = document.createElement('div'); el.className = 'cal-day'; el.textContent = d;
+      const isPast = new Date(cy, cm, d) < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      if (isPast) el.classList.add('past');
+      if (cy === today.getFullYear() && cm === today.getMonth() && d === today.getDate()) el.classList.add('today');
+      const dateStr = `${cy}-${String(cm+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      if (selectedDate === dateStr) el.classList.add('selected');
+      el.onclick = () => seleccionarFecha(dateStr, el);
+      grid.appendChild(el);
+    }
+  }
+
+  async function seleccionarFecha(fecha, el) {
+    selectedDate = fecha;
+    renderCal();
+    document.getElementById('slotTitle').textContent = `Horarios — ${fecha}`;
+    document.getElementById('slotGrid').innerHTML =
+      '<div class="skeleton" style="height:30px;grid-column:1/-1;"></div>';
+    try {
+      const data = await API.getDisponibilidad(espacioId, fecha);
+      document.getElementById('slotGrid').innerHTML = data.slots.map(s =>
+        `<div class="slot ${s.disponible?'libre':'ocupado'}">${s.hora}</div>`
+      ).join('');
+    } catch(e) {
+      document.getElementById('slotGrid').innerHTML = '<span style="font-size:12px;color:var(--text2);">Error al cargar horarios.</span>';
+    }
+  }
+
+  function prevMes() { cm--; if(cm<0){cm=11;cy--;} renderCal(); }
+  function nextMes() { cm++; if(cm>11){cm=0;cy++;} renderCal(); }
+
+  init();
+</script>
+</body>
+</html>

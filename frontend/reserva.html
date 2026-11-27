@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservar espacio — EspacioFA</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gill+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+   <link rel="icon" type="image/jpeg" href="img/STAR.jpeg">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body, body.theme-dark {
+      --bg: #091426;
+      --bg2: #230c2d;
+      --border: #b56cb8;
+      --text: #a1f4ff;
+      --text2: #cae2ed;
+      --primary: #2d55e9;
+      --primary-h: #11caeb;
+      --primary-l: #4cc6ff;
+      --radius: 8px;
+    }
+    body.theme-light {
+      --bg: #ffffff;        /* Fondo principal blanco y limpio */
+      --bg2: #f4f6f9;       /* Fondo secundario (gris muy claro para tarjetas/stats) */
+      --border: #d2d9e1;    /* Bordes sutiles azulados/grises */
+      --text: #003b64;      /* Texto principal: Azul profundo institucional de la BUAP */
+      --text2: #50667a;     /* Texto secundario: Gris azulado legible */
+      --primary: #00568f;   /* Botones y acentos: Azul BUAP sólido */
+      --primary-h: #00aeef; /* Hover: Azul brillante/celeste de los enlaces de la página */
+      --primary-l: #e6f0f7; /* Fondos de etiquetas: Azul claro muy suave */
+      --radius: 8px;
+    }
+    body.theme-faculty {
+      --bg: #061413;
+      --bg2: #0b2420;
+      --border: #14463e;
+      --text: #34d399;
+      --text2: #a7f3d0;
+      --primary: #059669;
+      --primary-h: #10b981;
+      --primary-l: #064e3b;
+      --radius: 8px;
+    }
+
+    body { font-family:'Gill Sans', sans-serif; background:var(--bg2); color:var(--text); }
+
+    .nav { display:flex; align-items:center; justify-content:space-between; padding:0.875rem 2rem; border-bottom:0.5px solid var(--border); background:var(--bg2); position:sticky; top:0; z-index:100; }
+    .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .nav-logo-icon { width:32px; height:32px; border-radius:var(--radius); background:var(--primary); display:flex; align-items:center; justify-content:center; }
+    .breadcrumb { display:flex; align-items:center; gap:6px; font-size:18px; color:var(--text2); }
+    .breadcrumb a { color:var(--primary); text-decoration:none; }
+    .btn-primary { background:var(--primary); color:#E6F1FB; border:none; padding:9px 20px; border-radius:var(--radius); font-size:14px; cursor:pointer; font-weight:500; display:inline-flex; align-items:center; gap:6px; }
+    .btn-primary:hover:not(:disabled) { background:var(--primary-h); }
+    .btn-primary:disabled { opacity:.6; cursor:not-allowed; }
+    .btn-outline { background:transparent; color:var(--text); border:0.5px solid var(--border); padding:9px 20px; border-radius:var(--radius); font-size:14px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+    .btn-outline:hover { background:var(--bg2); }
+
+    .page-wrap { padding:1.5rem 2rem 2rem; max-width:900px; margin:0 auto; }
+
+    .steps-bar { display:flex; align-items:center; margin-bottom:2rem; }
+    .step { display:flex; align-items:center; gap:8px; }
+    .step-circle { width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:500; border:0.5px solid var(--border); color:var(--text2); background:var(--bg); }
+    .step-circle.active { background:var(--primary); color:#E6F1FB; border-color:var(--primary); }
+    .step-circle.done { background:#EAF3DE; color:#3B6D11; border-color:#3B6D11; }
+    .step-label { font-size:13px; color:var(--text2); }
+    .step-label.active { color:var(--text); font-weight:500; }
+    .step-line { flex:1; height:0.5px; background:var(--border); margin:0 12px; }
+
+    .layout { display:grid; grid-template-columns:1fr 280px; gap:20px; align-items:start; }
+    @media(max-width:700px){ .layout { grid-template-columns:1fr; } }
+
+    .form-card { background:var(--bg); border:0.5px solid var(--border); border-radius:12px; overflow:hidden; }
+    .form-section { padding:1.25rem 1.5rem; border-bottom:0.5px solid var(--border); }
+    .form-section:last-child { border-bottom:none; }
+    .sec-title { font-size:14px; font-weight:500; margin-bottom:1rem; display:flex; align-items:center; gap:8px; }
+    .sec-title i { font-size:16px; color:var(--primary); }
+
+    .field { margin-bottom:14px; }
+    .field:last-child { margin-bottom:0; }
+    .field label { display:block; font-size:12px; font-weight:500; color:var(--text2); text-transform:uppercase; letter-spacing:.04em; margin-bottom:5px; }
+    .field input, .field select, .field textarea { width:100%; padding:8px 12px; border:0.5px solid var(--border); border-radius:var(--radius); font-size:13px; color:var(--text); background:var(--bg); }
+    .field input:focus, .field select:focus, .field textarea:focus { outline:none; border-color:var(--primary); }
+    .field textarea { resize:vertical; min-height:70px; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+    .error-banner { display:none; background:#FCEBEB; color:#A32D2D; font-size:13px; padding:10px 12px; border-radius:var(--radius); margin-bottom:1rem; align-items:center; gap:8px; }
+    .error-banner.show { display:flex; }
+
+    .check-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .check-label { display:flex; align-items:center; gap:8px; font-size:13px; padding:8px 10px; border:0.5px solid var(--border); border-radius:var(--radius); cursor:pointer; }
+    .check-label input { accent-color:var(--primary); }
+
+    .form-footer { padding:1rem 1.5rem; display:flex; justify-content:space-between; align-items:center; border-top:0.5px solid var(--border); background:var(--bg2); }
+
+    /* CALENDARIO */
+    .cal-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+    .cal-title { font-size:13px; font-weight:500; }
+    .cal-nav { background:none; border:0.5px solid var(--border); border-radius:var(--radius); width:26px; height:26px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:14px; color:var(--text2); }
+    .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; }
+    .cal-dow { font-size:10px; text-align:center; color:var(--text2); padding:3px 0; }
+    .cal-day { font-size:12px; text-align:center; padding:5px 2px; border-radius:var(--radius); cursor:pointer; position:relative; }
+    .cal-day:hover:not(.past):not(.empty) { background:var(--bg2); }
+    .cal-day.today { font-weight:500; color:var(--primary); }
+    .cal-day.selected { background:var(--primary); color:#E6F1FB; }
+    .cal-day.past, .cal-day.empty { opacity:.35; pointer-events:none; }
+
+    /* CHIPS DE FECHAS SELECCIONADAS */
+    .fechas-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+    .fecha-chip { display:inline-flex; align-items:center; gap:6px; background:var(--primary-l); color:var(--text); border:0.5px solid var(--border); border-radius:99px; padding:4px 10px; font-size:12px; }
+    .fecha-chip button { background:none; border:none; cursor:pointer; color:var(--text2); padding:0; font-size:14px; line-height:1; display:flex; align-items:center; }
+    .fecha-chip button:hover { color:var(--text); }
+    .fechas-contador { font-size:12px; color:var(--text2); margin-top:8px; display:flex; align-items:center; gap:6px; }
+    .contador-num { font-weight:500; color:var(--primary); }
+
+    /* SIDEBAR */
+    .sidebar-sticky { position:sticky; top:80px; }
+    .sidebar-card { background:var(--bg); border:0.5px solid var(--border); border-radius:12px; overflow:hidden; }
+    .summary-row { display:flex; justify-content:space-between; font-size:13px; color:var(--text2); margin-bottom:6px; }
+    .summary-row span:last-child { color:var(--text); font-weight:500; }
+    .divider { height:0.5px; background:var(--border); margin:12px 0; }
+
+    /* FECHAS EN SIDEBAR */
+    .fechas-sidebar { display:flex; flex-direction:column; gap:4px; margin-top:4px; }
+    .fecha-sidebar-item { font-size:12px; color:var(--text); background:var(--primary-l); border-radius:var(--radius); padding:4px 8px; display:flex; align-items:center; gap:6px; }
+    .fecha-sidebar-item i { font-size:12px; color:var(--primary); }
+
+    /* MODAL ÉXITO */
+    .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.4); align-items:center; justify-content:center; z-index:999; }
+    .modal-overlay.show { display:flex; }
+    .modal { background:var(--bg); border-radius:12px; border:0.5px solid var(--border); padding:2rem; max-width:420px; width:90%; text-align:center; max-height:90vh; overflow-y:auto; }
+    .check-circle { width:56px; height:56px; border-radius:50%; background:#EAF3DE; display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; }
+
+    /* FOLIOS LISTA */
+    .folios-lista { display:flex; flex-direction:column; gap:6px; margin:12px 0; max-height:160px; overflow-y:auto; }
+    .folio-item { background:var(--primary-l); border:0.5px solid var(--border); border-radius:var(--radius); padding:6px 12px; display:flex; align-items:center; justify-content:space-between; font-size:12px; }
+    .folio-item .folio-num { font-weight:500; color:var(--primary); letter-spacing:.05em; }
+    .folio-item .folio-fecha { color:var(--text2); }
+
+    .spinner { width:16px; height:16px; border:2px solid rgba(255,255,255,.3); border-top-color:white; border-radius:50%; animation:spin .6s linear infinite; display:none; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .skeleton { background:linear-gradient(90deg,var(--bg2) 25%,var(--border) 50%,var(--bg2) 75%); background-size:200% 100%; animation:shimmer 1.2s infinite; border-radius:var(--radius); }
+    @keyframes shimmer { 0%{background-position:200% 0}100%{background-position:-200% 0} }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon"><img src="img/STAR.jpeg" alt="EspacioFA" style="width:125%;height:125%;object-fit:contain;"></div>
+    <span style="color:var(--primary-h);">Espacio<span style="color:var(--primary-h);">FA</span></span>
+  </a>
+  <div class="breadcrumb">
+    <a href="catalogo.html">Espacios</a>
+    <i class="ti ti-chevron-right" style="font-size:13px;"></i>
+    <a href="#" id="breadEspacio">Espacio</a>
+    <i class="ti ti-chevron-right" style="font-size:13px;"></i>
+    <span style="color:var(--text);">Reservar</span>
+  </div>
+  <select id="theme-select" style="background:var(--bg2);color:var(--text);border:0.5px solid var(--border);padding:4px 8px;border-radius:var(--radius);cursor:pointer;font-family:inherit;font-size:12px;">
+    <option value="theme-dark">Modo Oscuro</option>
+    <option value="theme-light">Modo BUAP</option>
+    <option value="theme-faculty">Modo Esmeralda</option>
+  </select>
+  <div id="navbar-usuario"></div>
+</nav>
+
+<div class="page-wrap">
+  <div class="steps-bar">
+    <div class="step">
+      <div class="step-circle done"><i class="ti ti-check" style="font-size:18px;"></i></div>
+      <span class="step-label">Elige espacio</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step">
+      <div class="step-circle active">2</div>
+      <span class="step-label active">Fechas y hora</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step">
+      <div class="step-circle">3</div>
+      <span class="step-label">Tus datos</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step">
+      <div class="step-circle">4</div>
+      <span class="step-label">Confirmar</span>
+    </div>
+  </div>
+
+  <div id="errorBanner" class="error-banner">
+    <i class="ti ti-alert-circle" style="font-size:16px;flex-shrink:0;"></i>
+    <span id="errorText"></span>
+  </div>
+
+  <div class="layout">
+    <div>
+      <!-- FECHAS -->
+      <div class="form-card" style="margin-bottom:14px;">
+        <div class="form-section">
+          <div class="sec-title">
+            <i class="ti ti-calendar"></i>Selecciona hasta 5 fechas
+          </div>
+          <div class="cal-header">
+            <button class="cal-nav" onclick="prevMes()"><i class="ti ti-chevron-left"></i></button>
+            <span class="cal-title" id="calTitle"></span>
+            <button class="cal-nav" onclick="nextMes()"><i class="ti ti-chevron-right"></i></button>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+
+          <!-- CHIPS DE FECHAS -->
+          <div class="fechas-contador">
+            <i class="ti ti-calendar-check" style="font-size:14px;color:var(--primary);"></i>
+            <span class="contador-num" id="contadorNum">0</span> de 5 fechas seleccionadas
+          </div>
+          <div class="fechas-chips" id="fechasChips"></div>
+
+          <div style="margin-top:10px;font-size:12px;color:var(--text2);display:flex;align-items:center;gap:6px;">
+            <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--primary);vertical-align:-1px;"></span>Seleccionado
+            &nbsp;·&nbsp; Haz clic en una fecha marcada para quitarla
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="sec-title"><i class="ti ti-clock"></i>Selecciona horario</div>
+          <div style="font-size:12px;color:var(--text2);margin-bottom:10px;display:flex;align-items:center;gap:5px;">
+            <i class="ti ti-info-circle" style="font-size:13px;"></i>
+            El mismo horario se aplicará a todas las fechas seleccionadas.
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label>Hora inicio *</label>
+              <select id="horaInicio" onchange="updateSummary()">
+                <option value="">-- Selecciona --</option>
+                <option>07:00</option><option>08:00</option><option>09:00</option>
+                <option>10:00</option><option>11:00</option><option>12:00</option>
+                <option>13:00</option><option>14:00</option><option>15:00</option>
+                <option>16:00</option><option>17:00</option><option>18:00</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Hora fin *</label>
+              <select id="horaFin" onchange="updateSummary()">
+                <option value="">-- Selecciona --</option>
+                <option>08:00</option><option>09:00</option><option>10:00</option>
+                <option>11:00</option><option>12:00</option><option>13:00</option>
+                <option>14:00</option><option>15:00</option><option>16:00</option>
+                <option>17:00</option><option>18:00</option><option>19:00</option>
+              </select>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--text2);display:flex;align-items:center;gap:6px;">
+            <i class="ti ti-info-circle" style="font-size:14px;"></i>
+            Duración máxima: 4 horas. Reserva con al menos 1 hora de anticipación.
+          </div>
+        </div>
+      </div>
+
+      <!-- DATOS -->
+      <div class="form-card">
+        <div class="form-section">
+          <div class="sec-title"><i class="ti ti-user"></i>Datos del solicitante</div>
+          <div class="row2">
+            <div class="field">
+              <label>Nombre completo *</label>
+              <input type="text" id="nombre" oninput="updateSummary()">
+            </div>
+            <div class="field">
+              <label>Número de cuenta *</label>
+              <input type="text" id="numCuenta">
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label>Correo institucional *</label>
+              <input type="email" id="correo">
+            </div>
+            <div class="field">
+              <label>Teléfono de contacto</label>
+              <input type="tel" id="telefono" placeholder="Opcional">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="sec-title"><i class="ti ti-clipboard-text"></i>Detalles del uso</div>
+          <div class="field">
+            <label>Motivo de la reserva *</label>
+            <select id="motivo" onchange="updateSummary()">
+              <option value="">Selecciona un motivo...</option>
+              <option value="Clase o sesión académica">Clase o sesión académica</option>
+              <option value="Reunión de trabajo">Reunión de trabajo</option>
+              <option value="Examen o evaluación">Examen o evaluación</option>
+              <option value="Evento o conferencia">Evento o conferencia</option>
+              <option value="Tutoría o asesoría">Tutoría o asesoría</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Número de asistentes *</label>
+            <input type="number" id="asistentes" min="1" placeholder="Ej. 25">
+          </div>
+          <div class="field">
+            <label>Descripción adicional</label>
+            <textarea id="descripcion" placeholder="Información extra para el administrador..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="sec-title"><i class="ti ti-tool"></i>Recursos adicionales</div>
+          <div class="check-grid">
+            <label class="check-label"><input type="checkbox" value="audio"> Equipo de audio</label>
+            <label class="check-label"><input type="checkbox" value="microfono"> Micrófono inalámbrico</label>
+            <label class="check-label"><input type="checkbox" value="laptop"> Laptop institucional</label>
+            <label class="check-label"><input type="checkbox" value="sillas"> Sillas extra</label>
+            <label class="check-label"><input type="checkbox" value="proyector"> Proyector</label>
+            <label class="check-label"><input type="checkbox" value="camara"> Cámara de video</label>
+            <label class="check-label"><input type="checkbox" value="pizarron"> Pizarrón portátil</label>
+            <label class="check-label"><input type="checkbox" value="otro"> Otro</label>
+            
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <span style="font-size:12px;color:var(--text2);">* campos obligatorios</span>
+          <div style="display:flex;gap:10px;">
+            <a href="catalogo.html" class="btn-outline">Cancelar</a>
+            <button class="btn-primary" id="submitBtn" onclick="submitReserva()">
+              <div class="spinner" id="spinner"></div>
+              <i class="ti ti-check" id="submitIcon"></i>
+              <span id="submitText">Confirmar reserva</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR RESUMEN -->
+    <div class="sidebar-sticky">
+      <div class="sidebar-card">
+        <div style="padding:1rem;" id="sidebarEspacio">
+          <div class="skeleton" style="height:80px;border-radius:var(--radius);margin-bottom:12px;"></div>
+          <div class="skeleton" style="height:14px;width:40%;margin-bottom:6px;"></div>
+          <div class="skeleton" style="height:18px;width:70%;margin-bottom:10px;"></div>
+        </div>
+        <div style="padding:0 1rem 1rem;">
+          <div class="divider" style="margin-top:0;"></div>
+          <div style="font-size:12px;font-weight:500;margin-bottom:8px;">Resumen de reserva</div>
+
+          <div class="summary-row">
+            <span><i class="ti ti-calendar" style="font-size:13px;vertical-align:-2px;margin-right:4px;"></i>Fechas</span>
+            <span id="sumFechasCount">—</span>
+          </div>
+          <div id="sumFechasList" class="fechas-sidebar" style="margin-bottom:8px;"></div>
+
+          <div class="summary-row"><span><i class="ti ti-clock" style="font-size:13px;vertical-align:-2px;margin-right:4px;"></i>Horario</span><span id="sumHorario">—</span></div>
+          <div class="summary-row"><span><i class="ti ti-hourglass" style="font-size:13px;vertical-align:-2px;margin-right:4px;"></i>Duración</span><span id="sumDuracion">—</span></div>
+          <div class="summary-row"><span><i class="ti ti-clipboard" style="font-size:13px;vertical-align:-2px;margin-right:4px;"></i>Motivo</span><span id="sumMotivo">—</span></div>
+          <div class="summary-row"><span><i class="ti ti-user" style="font-size:13px;vertical-align:-2px;margin-right:4px;"></i>Solicitante</span><span id="sumNombre">—</span></div>
+          <div class="divider"></div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.6;display:flex;gap:6px;">
+            <i class="ti ti-info-circle" style="font-size:14px;flex-shrink:0;margin-top:1px;"></i>
+            Se generará un folio por cada fecha. Cada reserva queda sujeta a confirmación por administración.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ÉXITO -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="check-circle">
+      <i class="ti ti-check" style="font-size:26px;color:#3B6D11;"></i>
+    </div>
+    <h2 style="font-size:17px;font-weight:500;margin-bottom:6px;">¡Reservas enviadas!</h2>
+    <p style="font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:8px;">
+      Tus solicitudes fueron registradas. El administrador las revisará y recibirás confirmación por cada una.
+    </p>
+    <div id="foliosLista" class="folios-lista"></div>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:1rem;">
+      <a href="mis-reservas.html" class="btn-outline">Ver mis reservas</a>
+      <a href="catalogo.html" class="btn-primary">Ir al catálogo ↗</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/temas.js"></script>
+<script>
+  requireAuth();
+  inicializarNavbar();
+
+  const params    = new URLSearchParams(window.location.search);
+  const espacioId = parseInt(params.get('id'));
+  if (!espacioId) window.location.href = 'catalogo.html';
+
+  const ICONOS = {
+    salon:       { bg:'#E6F1FB', color:'#378ADD', icon:'ti-school' },
+    sala:        { bg:'#E1F5EE', color:'#1D9E75', icon:'ti-presentation' },
+    auditorio:   { bg:'#EEEDFE', color:'#7F77DD', icon:'ti-microphone' },
+    laboratorio: { bg:'#FAEEDA', color:'#BA7517', icon:'ti-device-desktop' },
+  };
+  const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio',
+                 'Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const DIAS  = ['D','L','M','M','J','V','S'];
+  const MAX_FECHAS = 5;
+
+  let cy = new Date().getFullYear(), cm = new Date().getMonth();
+  let selectedDates = []; // Array de fechas seleccionadas
+  let espacio = null;
+
+  // Pre-llenar datos del usuario logueado
+  const usuario = obtenerUsuario();
+  if (usuario) {
+    document.getElementById('nombre').value    = usuario.nombre || '';
+    document.getElementById('numCuenta').value = usuario.num_cuenta || '';
+    document.getElementById('correo').value    = usuario.correo || '';
+  }
+
+  async function init() {
+    try {
+      espacio = await API.getEspacio(espacioId);
+      document.getElementById('breadEspacio').textContent = espacio.nombre;
+      document.getElementById('breadEspacio').href = `detalle.html?id=${espacio.id}`;
+      document.title = `Reservar ${espacio.nombre} — EspacioFA`;
+      const cfg = ICONOS[espacio.tipo] || ICONOS.salon;
+      document.getElementById('sidebarEspacio').innerHTML = `
+        <div style="height:70px;background:${cfg.bg};border-radius:var(--radius);display:flex;align-items:center;justify-content:center;margin-bottom:12px;">
+          <i class="ti ${cfg.icon}" style="font-size:36px;color:${cfg.color};"></i>
+        </div>
+        <div style="font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:.05em;">${espacio.tipo}</div>
+        <div style="font-size:15px;font-weight:500;margin:3px 0 6px;">${espacio.nombre}</div>
+        <div style="font-size:12px;color:var(--text2);display:flex;gap:10px;">
+          <span><i class="ti ti-users" style="font-size:12px;vertical-align:-1px;"></i> ${espacio.capacidad} personas</span>
+          <span><i class="ti ti-map-pin" style="font-size:12px;vertical-align:-1px;"></i> ${espacio.edificio}</span>
+        </div>`;
+    } catch(e) {
+      window.location.href = 'catalogo.html';
+    }
+  }
+
+  // ── CALENDARIO MULTI-SELECCIÓN ───────────────────────────────────────────────
+  function renderCal() {
+    const today = new Date();
+    document.getElementById('calTitle').textContent = `${MESES[cm]} ${cy}`;
+    const grid = document.getElementById('calGrid');
+    grid.innerHTML = '';
+    DIAS.forEach(d => {
+      const el = document.createElement('div');
+      el.className = 'cal-dow'; el.textContent = d; grid.appendChild(el);
+    });
+    const first = new Date(cy, cm, 1).getDay();
+    for (let i = 0; i < first; i++) {
+      const el = document.createElement('div'); el.className = 'cal-day empty'; grid.appendChild(el);
+    }
+    const dim = new Date(cy, cm + 1, 0).getDate();
+    for (let d = 1; d <= dim; d++) {
+      const el = document.createElement('div'); el.className = 'cal-day'; el.textContent = d;
+      const isPast = new Date(cy, cm, d) < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      if (isPast) el.classList.add('past');
+      if (cy === today.getFullYear() && cm === today.getMonth() && d === today.getDate()) el.classList.add('today');
+      const dateStr = `${cy}-${String(cm+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      if (selectedDates.includes(dateStr)) el.classList.add('selected');
+      el.onclick = () => toggleFecha(dateStr);
+      grid.appendChild(el);
+    }
+  }
+
+  function toggleFecha(dateStr) {
+    const idx = selectedDates.indexOf(dateStr);
+    if (idx > -1) {
+      // Quitar fecha si ya estaba seleccionada
+      selectedDates.splice(idx, 1);
+    } else {
+      // Agregar solo si no se alcanzó el límite
+      if (selectedDates.length >= MAX_FECHAS) {
+        mostrarError(`Máximo ${MAX_FECHAS} fechas permitidas. Quita una antes de agregar otra.`);
+        return;
+      }
+      selectedDates.push(dateStr);
+      selectedDates.sort(); // Mantener orden cronológico
+    }
+    renderCal();
+    renderChips();
+    updateSummary();
+  }
+
+  function quitarFecha(dateStr) {
+    selectedDates = selectedDates.filter(d => d !== dateStr);
+    renderCal();
+    renderChips();
+    updateSummary();
+  }
+
+  function renderChips() {
+    const cont = document.getElementById('fechasChips');
+    document.getElementById('contadorNum').textContent = selectedDates.length;
+    cont.innerHTML = selectedDates.map(d => {
+      const [y, m, day] = d.split('-');
+      const label = `${parseInt(day)} ${MESES[parseInt(m)-1].slice(0,3)} ${y}`;
+      return `<span class="fecha-chip">
+        <i class="ti ti-calendar" style="font-size:12px;color:var(--primary);"></i>
+        ${label}
+        <button onclick="quitarFecha('${d}')" title="Quitar esta fecha">
+          <i class="ti ti-x" style="font-size:13px;"></i>
+        </button>
+      </span>`;
+    }).join('');
+  }
+
+  function prevMes() { cm--; if(cm<0){cm=11;cy--;} renderCal(); }
+  function nextMes() { cm++; if(cm>11){cm=0;cy++;} renderCal(); }
+
+  function updateSummary() {
+    // Fechas en sidebar
+    const count = selectedDates.length;
+    document.getElementById('sumFechasCount').textContent = count > 0 ? `${count} fecha${count>1?'s':''}` : '—';
+    const listaEl = document.getElementById('sumFechasList');
+    listaEl.innerHTML = selectedDates.map(d => {
+      const [y,m,day] = d.split('-');
+      return `<div class="fecha-sidebar-item">
+        <i class="ti ti-calendar-event"></i>
+        ${parseInt(day)} de ${MESES[parseInt(m)-1]} ${y}
+      </div>`;
+    }).join('');
+
+    const hi = document.getElementById('horaInicio').value;
+    const hf = document.getElementById('horaFin').value;
+    document.getElementById('sumHorario').textContent = hi && hf ? `${hi} – ${hf}` : '—';
+    if (hi && hf) {
+      const dur = parseInt(hf) - parseInt(hi);
+      document.getElementById('sumDuracion').textContent = dur > 0 ? `${dur} hora${dur>1?'s':''}` : '—';
+    }
+    document.getElementById('sumMotivo').textContent = document.getElementById('motivo').value || '—';
+    document.getElementById('sumNombre').textContent = document.getElementById('nombre').value || '—';
+  }
+
+  function mostrarError(msg) {
+    const banner = document.getElementById('errorBanner');
+    document.getElementById('errorText').textContent = msg;
+    banner.classList.add('show');
+  }
+
+  // ── SUBMIT MÚLTIPLE ──────────────────────────────────────────────────────────
+  async function submitReserva() {
+    const hi          = document.getElementById('horaInicio').value;
+    const hf          = document.getElementById('horaFin').value;
+    const motivo      = document.getElementById('motivo').value;
+    const asistentes  = parseInt(document.getElementById('asistentes').value);
+    const descripcion = document.getElementById('descripcion').value;
+    const recursos    = [...document.querySelectorAll('.check-grid input:checked')].map(c => c.value);
+
+    const banner = document.getElementById('errorBanner');
+    banner.classList.remove('show');
+
+    // Validaciones
+    if (!selectedDates.length) { mostrarError('Selecciona al menos una fecha.'); return; }
+    if (!hi || !hf)            { mostrarError('Selecciona hora de inicio y fin.'); return; }
+    if (parseInt(hf) <= parseInt(hi)) { mostrarError('La hora de fin debe ser posterior a la de inicio.'); return; }
+    if (parseInt(hf) - parseInt(hi) > 4) { mostrarError('La duración máxima es de 4 horas.'); return; }
+    if (!motivo)               { mostrarError('Selecciona un motivo.'); return; }
+    if (!asistentes || asistentes < 1) { mostrarError('Indica el número de asistentes.'); return; }
+    if (espacio && asistentes > espacio.capacidad) {
+      mostrarError(`El número de asistentes excede la capacidad del espacio (${espacio.capacidad}).`); return;
+    }
+
+    const btn     = document.getElementById('submitBtn');
+    const spinner = document.getElementById('spinner');
+    const icon    = document.getElementById('submitIcon');
+    const text    = document.getElementById('submitText');
+    btn.disabled = true; spinner.style.display = 'block'; icon.style.display = 'none';
+    text.textContent = `Enviando ${selectedDates.length} reserva${selectedDates.length>1?'s':''}...`;
+
+    const resultados = [];
+    const errores    = [];
+
+    // Crear una reserva por cada fecha seleccionada
+    for (const fecha of selectedDates) {
+      try {
+        const reserva = await API.crearReserva({
+          espacio_id:     espacioId,
+          fecha:          fecha,
+          hora_inicio:    hi + ':00',
+          hora_fin:       hf + ':00',
+          motivo,
+          num_asistentes: asistentes,
+          descripcion:    descripcion || null,
+          recursos_extra: recursos,
+        });
+        resultados.push({ fecha, folio: reserva.folio });
+      } catch(err) {
+        errores.push({ fecha, error: err.message });
+      }
+    }
+
+    // Mostrar resultados en el modal
+    const [y,m,d] = resultados.length > 0 ? [null,null,null] : [null,null,null];
+    const foliosLista = document.getElementById('foliosLista');
+    foliosLista.innerHTML = resultados.map(r => {
+      const [ry,rm,rd] = r.fecha.split('-');
+      return `<div class="folio-item">
+        <span class="folio-fecha"><i class="ti ti-calendar" style="font-size:11px;vertical-align:-1px;margin-right:4px;"></i>${parseInt(rd)} ${MESES[parseInt(rm)-1].slice(0,3)} ${ry}</span>
+        <span class="folio-num">${r.folio}</span>
+      </div>`;
+    }).join('');
+
+    // Si hubo errores, mostrarlos también
+    if (errores.length) {
+      foliosLista.innerHTML += errores.map(e => {
+        const [ey,em,ed] = e.fecha.split('-');
+        return `<div class="folio-item" style="border-color:#F7C1C1;">
+          <span class="folio-fecha" style="color:#A32D2D;"><i class="ti ti-x" style="font-size:11px;vertical-align:-1px;margin-right:4px;"></i>${parseInt(ed)} ${MESES[parseInt(em)-1].slice(0,3)} ${ey}</span>
+          <span style="font-size:11px;color:#A32D2D;">${e.error}</span>
+        </div>`;
+      }).join('');
+
+      // Actualizar título del modal según resultado parcial
+      const titulo = resultados.length > 0
+        ? `${resultados.length} reserva${resultados.length>1?'s':''} enviada${resultados.length>1?'s':''}, ${errores.length} con error`
+        : 'Error al enviar reservas';
+      document.querySelector('#modalOverlay h2').textContent = titulo;
+    }
+
+    document.getElementById('modalOverlay').classList.add('show');
+
+    // Resetear si todo fue exitoso
+    if (!errores.length) {
+      selectedDates = [];
+      renderCal();
+      renderChips();
+      updateSummary();
+    }
+
+    btn.disabled = false; spinner.style.display = 'none'; icon.style.display = 'block';
+    text.textContent = 'Confirmar reserva';
+  }
+
+  renderCal();
+  init();
+</script>
+</body>
+</html>
