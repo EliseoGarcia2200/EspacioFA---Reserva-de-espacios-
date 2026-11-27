@@ -1,4 +1,4 @@
-# EspacioFA — Sistema de reserva de espacios
+ EspacioFA — Sistema de reserva de espacios
 
 Aplicación web para consultar la disponibilidad y reservar los espacios de una facultad
 (salones, salas de juntas, auditorios y laboratorios), con un panel de administración para
@@ -7,16 +7,15 @@ aprobar solicitudes, gestionar los espacios y generar reportes en PDF.
 Proyecto académico desarrollado de forma individual: API REST en **Python / FastAPI** y
 frontend en **HTML, CSS y JavaScript** puro (sin frameworks).
 
-<!-- CAPTURAS: guarda tus imágenes en docs/ y quita estos comentarios.
+
 ![Catálogo de espacios](docs/catalogo.png)
 ![Formulario de reserva](docs/reserva.png)
 ![Panel de administración](docs/admin.png)
 ![Reporte en PDF](docs/reporte-pdf.png)
--->
 
-## Características
+Características
 
-**Para quien reserva**
+**Para quien reserva
 - Catálogo con búsqueda y filtros por tipo, estado, capacidad y edificio (vista de cuadrícula o lista).
 - Detalle de cada espacio: amenidades, políticas de uso, calendario con horarios libres/ocupados y espacios similares.
 - Reserva de **hasta 5 fechas en una sola solicitud** (un folio por fecha) y selección de recursos adicionales (audio, cámara, laptop, etc.).
@@ -35,7 +34,7 @@ frontend en **HTML, CSS y JavaScript** puro (sin frameworks).
 Horario de 07:00 a 21:00 · duración máxima de 4 horas · al menos 1 hora de anticipación ·
 sin traslapes · asistentes dentro de la capacidad del espacio.
 
-## Tecnologías
+Tecnologías
 
 | Capa | Herramientas |
 |---|---|
@@ -43,9 +42,9 @@ sin traslapes · asistentes dentro de la capacidad del espacio.
 | Seguridad | JWT (python-jose), contraseñas con bcrypt (passlib), control de roles |
 | Frontend | HTML5, CSS3, JavaScript, Chart.js, jsPDF + AutoTable, Tabler Icons |
 
-## Estructura
+Estructura
 
-```
+
 ├── README.md
 ├── .gitignore
 ├── backend/
@@ -64,15 +63,15 @@ sin traslapes · asistentes dentro de la capacidad del espacio.
     ├── mis-reservas.html  login.html  registro.html  admin.html
     ├── js/                   # auth.js (sesión y llamadas a la API), temas.js
     └── img/                  # logo e imágenes de los espacios
-```
 
-## Instalación y ejecución
+
+Instalación y ejecución
 
 Requisitos: **Python 3.10 o superior** y Git.
 
-### 1. Backend
+1. Backend
 
-```powershell
+powershell
 cd backend
 python -m venv venv
 venv\Scripts\Activate.ps1          # Linux/macOS: source venv/bin/activate
@@ -82,33 +81,33 @@ python -m uvicorn main:app --reload
 ```
 
 - API: http://127.0.0.1:8000 · Documentación interactiva (Swagger): http://127.0.0.1:8000/docs
-- `seed.py` imprime **una sola vez** las contraseñas generadas del administrador y de los usuarios de ejemplo. Anótalas.
+- seed.py` imprime **una sola vez** las contraseñas generadas del administrador y de los usuarios de ejemplo. Anótalas.
 - Si PowerShell bloquea la activación del entorno: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
-### 2. Frontend (en otra terminal)
+2. Frontend (en otra terminal)
 
-```powershell
+powershell
 cd frontend
 python -m http.server 5500
-```
+
 
 Abre http://localhost:5500. Usa el puerto **5500**: es el origen que el backend permite por CORS.
 
-## Usuarios y roles
+ Usuarios y roles
 
 | Rol | Cómo se obtiene | Permisos |
 |---|---|---|
 | estudiante / docente / administrativo | Registro desde la web (`registro.html`) | Consultar, reservar y cancelar sus reservas |
 | admin | Solo con `python crear_admin.py` (o el seed) | Todo lo anterior + panel de administración |
 
-```powershell
+powershell
 python crear_admin.py          # crear otro administrador
 python cambiar_password.py     # cambiar la contraseña de cualquier usuario
-```
+
 
 El registro público **no permite elegir el rol admin**.
 
-## API (resumen)
+API (resumen)
 
 | Método | Ruta | Acceso |
 |---|---|---|
@@ -122,7 +121,7 @@ El registro público **no permite elegir el rol admin**.
 | POST | `/resenas/` | Usuario con una reserva completada |
 | GET | `/reportes/general`, `/reportes/dia`, `/reportes/periodo` | Admin |
 
-## Seguridad
+Seguridad
 
 - Autenticación con **JWT** (8 h) y contraseñas con **bcrypt**; nunca se guardan en texto plano.
 - La clave que firma los tokens se **genera aleatoriamente** en `backend/.secret_key` (o se toma de la variable de entorno `ESPACIOFA_SECRET_KEY`). No está en el código ni en el repositorio.
@@ -130,7 +129,7 @@ El registro público **no permite elegir el rol admin**.
 - Roles verificados en el servidor; el rol de administrador no se puede elegir al registrarse.
 - Validación de datos con Pydantic: contraseñas de 8 a 72 caracteres, rechazo de `<` y `>` en textos libres, límites de tamaño y reglas de reserva comprobadas también en el servidor.
 
-## Configuración
+Configuración
 
 - **Dirección de la API:** `API_BASE` al inicio de `frontend/js/auth.js` (por defecto `http://127.0.0.1:8000`).
 - **CORS:** lista `allow_origins` en `backend/main.py`. Agrega ahí el dominio si lo publicas.
