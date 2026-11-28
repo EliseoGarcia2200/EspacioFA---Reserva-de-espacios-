@@ -1,0 +1,27 @@
+# Configuración de despliegue en Render (https://render.com).
+# Un solo servicio web: FastAPI sirve la API y también el frontend.
+services:
+  - type: web
+    name: espaciofa
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    # --proxy-headers: Render está delante del servidor; así se ve la IP real de cada visitante
+    # (el bloqueo de intentos de login depende de ello).
+    startCommand: cd backend && python -m uvicorn main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
+    healthCheckPath: /health
+    envVars:
+      # Las versiones de requirements.txt están probadas con Python 3.11
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      # Clave que firma los tokens: Render genera una aleatoria
+      - key: ESPACIOFA_SECRET_KEY
+        generateValue: true
+      # El disco del plan gratis se borra al reiniciar: la app se siembra sola con datos de demostración
+      - key: ESPACIOFA_AUTO_SEED
+        value: "1"
+      # Render te pedirá estos dos valores al crear el servicio (no se guardan en el repositorio)
+      - key: ESPACIOFA_ADMIN_PASSWORD
+        sync: false
+      - key: ESPACIOFA_DEMO_PASSWORD
+        sync: false

@@ -3,7 +3,13 @@
  * Incluir en todas las páginas: <script src="js/auth.js"></script>
  */
 
-const API_BASE = "http://127.0.0.1:8000";
+// Dirección de la API:
+//  - Desarrollo: página en el puerto 5500 (python -m http.server / Live Server) o abierta como archivo
+//    -> el backend está en http://127.0.0.1:8000
+//  - Sitio publicado (o abierto desde el propio backend): la API está en el mismo dominio -> ruta relativa
+const API_BASE = (["5500", "5501"].includes(location.port) || location.protocol === "file:")
+  ? "http://127.0.0.1:8000"
+  : "";
 const TOKEN_KEY = "espaciofa_token";
 const USER_KEY  = "espaciofa_user";
 
