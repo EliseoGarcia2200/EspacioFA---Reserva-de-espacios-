@@ -7,16 +7,17 @@ aprobar solicitudes, gestionar los espacios y generar reportes en PDF.
 Proyecto académico desarrollado de forma individual: API REST en **Python / FastAPI** y
 frontend en **HTML, CSS y JavaScript** puro (sin frameworks).
 
-> 🌐 **Demo en vivo:** _(pega aquí el enlace cuando lo publiques)_
+> **Demo en vivo:** https://espaciofa.onrender.com
 > El servidor gratuito se duerme tras 15 minutos sin visitas: la primera carga puede tardar cerca de un minuto
 > y los datos de demostración se reinician cada vez que despierta.
 
-<!-- CAPTURAS: guarda tus imágenes en docs/ y quita estos comentarios.
-![Catálogo de espacios](docs/catalogo.png)
-![Formulario de reserva](docs/reserva.png)
-![Panel de administración](docs/admin.png)
-![Reporte en PDF](docs/reporte-pdf.png)
--->
+## Capturas
+
+| Catálogo | Reserva con varias fechas |
+|---|---|
+| ![Catálogo de espacios](docs/catalogo.png) | ![Formulario de reserva](docs/reserva.png) |
+| **Panel de administración** | **Reporte en PDF** |
+| ![Panel de administración](docs/admin.png) | ![Reporte en PDF](docs/reporte-pdf.png) |
 
 ## Características
 
