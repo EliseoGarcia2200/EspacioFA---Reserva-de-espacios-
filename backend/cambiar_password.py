@@ -10,6 +10,7 @@ import getpass
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+from sqlalchemy import func
 from database.db import SessionLocal
 from models.models import Usuario
 from auth import hash_password
@@ -18,7 +19,7 @@ from auth import hash_password
 def main():
     correo = input("Correo del usuario: ").strip()
     db = SessionLocal()
-    usuario = db.query(Usuario).filter(Usuario.correo == correo).first()
+    usuario = db.query(Usuario).filter(func.lower(Usuario.correo) == correo.lower()).first()
     if not usuario:
         print("❌ No existe un usuario con ese correo.")
         return 1

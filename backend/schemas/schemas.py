@@ -61,6 +61,11 @@ class UsuarioCreate(BaseModel):
     num_cuenta: str = Field(min_length=1, max_length=20)
     rol:        RolRegistroEnum = RolRegistroEnum.estudiante
 
+    @field_validator("correo")
+    @classmethod
+    def correo_en_minusculas(cls, v):
+        return v.lower()
+
     @field_validator("password")
     @classmethod
     def validar_password(cls, v):
@@ -84,6 +89,11 @@ class UsuarioOut(BaseModel):
 class LoginRequest(BaseModel):
     correo:   EmailStr
     password: str = Field(max_length=200)
+
+    @field_validator("correo")
+    @classmethod
+    def correo_en_minusculas(cls, v):
+        return v.lower()
 
 class Token(BaseModel):
     access_token: str

@@ -17,7 +17,11 @@ services:
       # Clave que firma los tokens: Render genera una aleatoria
       - key: ESPACIOFA_SECRET_KEY
         generateValue: true
-      # El disco del plan gratis se borra al reiniciar: la app se siembra sola con datos de demostración
+      # La base de datos vive en un PostgreSQL externo (por ejemplo Neon, plan gratuito), porque el disco
+      # del plan gratis de Render se borra cada vez que el servicio se duerme. Pega aquí su cadena de conexión.
+      - key: DATABASE_URL
+        sync: false
+      # Si la base está vacía (primer arranque), se carga una sola vez la demostración
       - key: ESPACIOFA_AUTO_SEED
         value: "1"
       # Render te pedirá estos dos valores al crear el servicio (no se guardan en el repositorio)

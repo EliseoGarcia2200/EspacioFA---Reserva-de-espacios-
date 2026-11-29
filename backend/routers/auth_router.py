@@ -2,6 +2,7 @@ import time
 from collections import defaultdict, deque
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 from database.db import get_db
 from models.models import Usuario
@@ -48,7 +49,7 @@ def registrar_usuario(data: UsuarioCreate, db: Session = Depends(get_db)):
     """
     if data.rol.value == "admin":          # defensa extra por si cambia el esquema
         raise HTTPException(status_code=403, detail="Rol no permitido")
-    if db.query(Usuario).filter(Usuario.correo == data.correo).first():
+    if db.query(Usuario).filter(func.lower(Usuario.correo) == data.correo).first():
         raise HTTPException(status_code=400, detail="El correo ya está registrado")
     if db.query(Usuario).filter(Usuario.num_cuenta == data.num_cuenta).first():
         raise HTTPException(status_code=400, detail="El número de cuenta ya existe")
@@ -72,7 +73,7 @@ def login(data: LoginRequest, request: Request, db: Session = Depends(get_db)):
     clave = _clave_intentos(request, data.correo)
     _revisar_bloqueo(clave)
 
-    usuario = db.query(Usuario).filter(Usuario.correo == data.correo).first()
+    usuario = db.query(Usuario).filter(func.lower(Usuario.correo) == data.correo).first()
     if not usuario or not verify_password(data.password, usuario.password_hash):
         _fallos[clave].append(time.monotonic())
         raise HTTPException(

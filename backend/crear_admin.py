@@ -11,6 +11,7 @@ import getpass
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+from sqlalchemy import func
 from database.db import SessionLocal, engine
 from models.models import Base, Usuario
 from auth import hash_password
@@ -21,7 +22,7 @@ def main():
     db = SessionLocal()
 
     nombre = input("Nombre completo: ").strip()
-    correo = input("Correo: ").strip()
+    correo = input("Correo: ").strip().lower()
     cuenta = input("Número de cuenta o empleado: ").strip()
     if not nombre or not correo or not cuenta:
         print("❌ Todos los campos son obligatorios.")
@@ -29,7 +30,7 @@ def main():
     if "<" in nombre + cuenta or ">" in nombre + cuenta:
         print("❌ No se permiten los caracteres < y >.")
         return 1
-    if db.query(Usuario).filter((Usuario.correo == correo) | (Usuario.num_cuenta == cuenta)).first():
+    if db.query(Usuario).filter((func.lower(Usuario.correo) == correo) | (Usuario.num_cuenta == cuenta)).first():
         print("❌ Ya existe un usuario con ese correo o número de cuenta.")
         return 1
 
