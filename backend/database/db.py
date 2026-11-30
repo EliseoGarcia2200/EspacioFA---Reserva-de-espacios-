@@ -25,6 +25,8 @@ else:
         pool_recycle=300,     # renueva conexiones viejas
     )
 
+print("Base de datos utilizada:", engine.dialect.name, flush=True)
+
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 Base = declarative_base()
