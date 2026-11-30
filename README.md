@@ -9,7 +9,7 @@ frontend en **HTML, CSS y JavaScript** puro (sin frameworks).
 
 > **Demo en vivo:** https://espaciofa.onrender.com
 > El servidor gratuito se duerme tras 15 minutos sin visitas: la primera carga puede tardar cerca de un minuto
-> y los datos de demostración se reinician cada vez que despierta.
+> pero los registros se conservan en PostgreSQL, independientemente del almacenamiento temporal de Render.
 
 ## Capturas
 
@@ -22,6 +22,7 @@ frontend en **HTML, CSS y JavaScript** puro (sin frameworks).
 ## Características
 
 **Para quien reserva**
+- Registro de usuarios e inicio de sesión.
 - Catálogo con búsqueda y filtros por tipo, estado, capacidad y edificio (vista de cuadrícula o lista).
 - Detalle de cada espacio: amenidades, políticas de uso, calendario con horarios libres/ocupados y espacios similares.
 - Reserva de **hasta 5 fechas en una sola solicitud** (un folio por fecha) y selección de recursos adicionales (audio, cámara, laptop, etc.).
@@ -44,7 +45,9 @@ sin traslapes · asistentes dentro de la capacidad del espacio.
 
 | Capa | Herramientas |
 |---|---|
-| Backend | Python, FastAPI, SQLAlchemy, Pydantic, SQLite |
+| Backend | Python, FastAPI, SQLAlchemy, Pydantic |
+| Base de datos | PostgreSQL (Neon), psycopg2-binary; SQLite opcional para desarrollo local |
+| Despliegue | Render, GitHub |
 | Seguridad | JWT (python-jose), contraseñas con bcrypt (passlib), control de roles |
 | Frontend | HTML5, CSS3, JavaScript, Chart.js, jsPDF + AutoTable, Tabler Icons |
 
@@ -53,6 +56,8 @@ sin traslapes · asistentes dentro de la capacidad del espacio.
 ```
 ├── README.md
 ├── .gitignore
+├── render.yaml              # configuración del despliegue
+├── docs/                    # capturas de pantalla
 ├── backend/
 │   ├── main.py               # app FastAPI, CORS y registro de routers
 │   ├── auth.py               # JWT, hash de contraseñas y permisos por rol
@@ -60,7 +65,7 @@ sin traslapes · asistentes dentro de la capacidad del espacio.
 │   ├── crear_admin.py        # crea un usuario administrador
 │   ├── cambiar_password.py   # cambia la contraseña de un usuario
 │   ├── requirements.txt
-│   ├── database/db.py        # conexión a SQLite
+│   ├── database/db.py        # conexión a PostgreSQL o SQLite local
 │   ├── models/models.py      # tablas (SQLAlchemy)
 │   ├── schemas/schemas.py    # validación de datos de entrada y salida
 │   └── routers/              # auth, espacios, reservas, reseñas y reportes
@@ -73,7 +78,7 @@ sin traslapes · asistentes dentro de la capacidad del espacio.
 
 ## Instalación y ejecución
 
-Requisitos: **Python 3.10 o superior** y Git.
+Requisitos: **Python 3.11** (versión configurada en Render: 3.11.9), Git y una instancia PostgreSQL para trabajar con datos persistentes.
 
 ### 1. Backend
 
@@ -81,14 +86,29 @@ Requisitos: **Python 3.10 o superior** y Git.
 cd backend
 python -m venv venv
 venv\Scripts\Activate.ps1          # Linux/macOS: source venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+```
+
+Configura una base PostgreSQL de desarrollo. En PowerShell, introduce su URL sin mostrarla en pantalla:
+
+```powershell
+$env:DATABASE_URL = [System.Net.NetworkCredential]::new("", (Read-Host "DATABASE_URL" -AsSecureString)).Password
+```
+
+En Linux/macOS (Bash): `read -rs DATABASE_URL; export DATABASE_URL`.
+
+La URL tiene el formato `postgresql://usuario:contraseña@servidor/base?sslmode=require`. No publiques las credenciales. Si omites la variable, el código utiliza SQLite local; esta alternativa no debe usarse en Render.
+
+Para inicializar una base de desarrollo vacía con datos de ejemplo:
+
+```powershell
 python seed.py                     # solo la primera vez: crea datos de demostración
 python -m uvicorn main:app --reload
 ```
 
 - API: http://127.0.0.1:8000 · Documentación interactiva (Swagger): http://127.0.0.1:8000/docs
 - `seed.py` imprime **una sola vez** las contraseñas generadas del administrador y de los usuarios de ejemplo. Anótalas.
-- Si PowerShell bloquea la activación del entorno: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+- Si PowerShell bloquea la activación del entorno, puedes usar directamente `venv\Scripts\python.exe` en lugar de `python`.
 
 ### 2. Frontend (en otra terminal)
 
@@ -124,6 +144,16 @@ python cambiar_password.py     # cambiar la contraseña de cualquier usuario
 
 El registro público **no permite elegir el rol admin**.
 
+### Cambiar una contraseña en PostgreSQL
+
+Desde `backend/`, configura `DATABASE_URL` en la terminal con la URL de la base que deseas administrar (para producción, la misma base y rama de Neon que usa Render). Ejecuta:
+
+```powershell
+python cambiar_password.py
+```
+
+Introduce el correo del usuario y la nueva contraseña dos veces. El cambio se guarda directamente en la base remota; no requiere un commit ni un nuevo despliegue. Verifica que estás apuntando a la base correcta antes de modificar usuarios. Al terminar, elimina la variable temporal con `Remove-Item Env:DATABASE_URL` (en Bash: `unset DATABASE_URL`).
+
 ## API (resumen)
 
 | Método | Ruta | Acceso |
@@ -141,31 +171,75 @@ El registro público **no permite elegir el rol admin**.
 ## Seguridad
 
 - Autenticación con **JWT** (8 h) y contraseñas con **bcrypt**; nunca se guardan en texto plano.
-- La clave que firma los tokens se **genera aleatoriamente** en `backend/.secret_key` (o se toma de la variable de entorno `ESPACIOFA_SECRET_KEY`). No está en el código ni en el repositorio.
+- La clave que firma los tokens se **genera aleatoriamente** en `backend/.secret_key` (o se toma de la variable de entorno `ESPACIOFA_SECRET_KEY`). En producción debe configurarse como variable de entorno y nunca publicarse en el repositorio. Si una clave se expuso anteriormente, debe rotarse.
 - Bloqueo temporal del login tras 5 intentos fallidos (por IP y correo).
 - Roles verificados en el servidor; el rol de administrador no se puede elegir al registrarse.
-- Validación de datos con Pydantic: contraseñas de 8 a 72 caracteres, rechazo de `<` y `>` en textos libres, límites de tamaño y reglas de reserva comprobadas también en el servidor.
+- Validación de datos con Pydantic: contraseñas de al menos 8 caracteres (límite de bcrypt: 72 bytes), rechazo de `<` y `>` en textos libres, límites de tamaño y reglas de reserva comprobadas también en el servidor.
 
-## Publicar en internet (Render, plan gratuito)
+## Arquitectura y persistencia
 
-El repositorio incluye `render.yaml`. Con una cuenta de Render (no pide tarjeta):
+```mermaid
+flowchart LR
+    U[Usuario / navegador] --> F[Render: frontend y API FastAPI]
+    F --> S[SQLAlchemy + psycopg2]
+    S --> P[(PostgreSQL en Neon)]
+    G[GitHub] -->|Despliegue| F
+```
 
-1. En Render: **New → Blueprint** y elige este repositorio.
-2. Render pedirá dos valores: `ESPACIOFA_ADMIN_PASSWORD` (contraseña del administrador de la demo) y
-   `ESPACIOFA_DEMO_PASSWORD` (la de los usuarios de ejemplo).
-3. Al terminar, la app queda en `https://espaciofa.onrender.com` (o el nombre que Render asigne).
+Render aloja la aplicación y Neon aloja la base de datos. La aplicación obtiene la conexión mediante `DATABASE_URL`. SQLAlchemy verifica las conexiones antes de reutilizarlas (`pool_pre_ping`) y recicla conexiones antiguas (`pool_recycle=300`).
 
-Limitaciones del plan gratuito: el servicio se duerme a los 15 minutos sin visitas (la primera carga tarda
-cerca de un minuto) y su disco es temporal, por lo que la base SQLite se **reinicia** al despertar; por eso
-`ESPACIOFA_AUTO_SEED=1` la vuelve a llenar con datos de ejemplo. Para datos permanentes habría que usar
-un disco de pago o una base PostgreSQL.
+El servicio gratuito de Render puede suspenderse tras 15 minutos sin actividad; la primera visita posterior puede tardar en cargar. Los datos guardados en PostgreSQL no dependen del disco local de Render y se conservan al reiniciar o desplegar la aplicación, mientras la base remota siga disponible.
+
+## Publicar en internet (Render + Neon)
+
+### 1. Base de datos
+
+1. Crear un proyecto en [Neon](https://console.neon.tech/).
+2. Seleccionar **Connect** y copiar la cadena de conexión de PostgreSQL.
+3. Guardarla como `DATABASE_URL` en las variables de entorno del servicio web de Render.
+
+### 2. Servicio web
+
+Para un servicio nuevo, utilizar **New → Blueprint** en [Render](https://dashboard.render.com/) y seleccionar el repositorio. El archivo `render.yaml` define la configuración. Para un servicio existente, revisar **Settings** y **Environment**, sin crear otro servicio.
+
+| Parámetro | Valor |
+|---|---|
+| Runtime | Python |
+| Root Directory | Raíz del repositorio (campo vacío) |
+| Build Command | `pip install -r backend/requirements.txt` |
+| Start Command | `cd backend && python -m uvicorn main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"` |
+| Health Check Path | `/health` |
+
+Configurar `DATABASE_URL`, `ESPACIOFA_SECRET_KEY`, `ESPACIOFA_AUTO_SEED` y, si se desean datos de demostración, `ESPACIOFA_ADMIN_PASSWORD` y `ESPACIOFA_DEMO_PASSWORD`. El Blueprint genera una clave secreta automáticamente. El backend crea las tablas al arrancar; la siembra automática solo se activa con `ESPACIOFA_AUTO_SEED=1` y no sustituye una migración de datos existentes.
+
+### 3. Actualizaciones desde GitHub
+
+```bash
+git status
+git add README.md
+git commit -m "Actualizar documentacion de PostgreSQL y Render"
+git push origin main
+```
+
+Para cambios de código, añadir también los archivos correspondientes. Render despliega automáticamente si Auto-Deploy está habilitado; de lo contrario, usar **Manual Deploy → Deploy latest commit**.
+
+### 4. Verificación
+
+- Consultar `/health` y `/docs` en la aplicación publicada.
+- Registrar un usuario de prueba y comprobar su existencia en **Tables** de Neon.
+- Reiniciar o desplegar nuevamente el servicio y verificar que el usuario puede iniciar sesión.
+- Revisar los logs ante errores de conexión. Si se añadió el diagnóstico del motor, debe mostrar `Base de datos utilizada: postgresql`.
+
+**Migración:** crear las tablas en PostgreSQL no transfiere automáticamente los registros históricos de SQLite. Si se necesitan, conservar un respaldo y realizar una migración explícita. No ejecutar la siembra manual sobre una base de producción con datos reales.
 
 ## Configuración
 
-Variables de entorno opcionales del backend:
+Variables de entorno del backend:
 
 | Variable | Para qué sirve |
 |---|---|
+| `DATABASE_URL` | URL de PostgreSQL; necesaria en producción. Sin ella se utiliza SQLite local |
+| `PYTHON_VERSION` | Versión de Python en Render (3.11.9) |
 | `ESPACIOFA_SECRET_KEY` | Clave que firma los tokens (si no existe, se genera en `backend/.secret_key`) |
 | `ESPACIOFA_AUTO_SEED` | `1` = si la base está vacía, cargar datos de demostración al arrancar |
 | `ESPACIOFA_ADMIN_PASSWORD`, `ESPACIOFA_DEMO_PASSWORD` | Contraseñas que usa la siembra (si no existen, se generan al azar) |
@@ -179,13 +253,31 @@ Variables de entorno opcionales del backend:
 - **Recursos adicionales:** se agregan como casillas en `reserva.html` y, opcionalmente, su nombre legible en
   `RECURSOS_ETIQUETAS` (`admin.html` y `mis-reservas.html`).
 
+### Archivos que no deben publicarse
+
+Verificar que `.gitignore` (sin guion bajo inicial) excluya al menos:
+
+```gitignore
+.env
+.env.*
+!.env.example
+.secret_key
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+venv/
+```
+
+Si estos archivos ya estaban rastreados, retirarlos del índice de Git y rotar las credenciales expuestas. Ignorarlos no elimina versiones anteriores del historial.
+
 ## Mejoras pendientes
 
 - Notificaciones por correo al aprobar o rechazar una solicitud.
 - Formulario para escribir reseñas (hoy el backend las acepta y el detalle las muestra).
 - Subir las imágenes de los espacios desde el panel de gestión.
 - Escapar todo el texto dinámico en las páginas públicas del frontend (ya está en el panel de administración).
-- Pruebas automatizadas y despliegue (el backend necesitaría hosting y una base como PostgreSQL).
+- Pruebas automatizadas de la API, integración con PostgreSQL y verificación de persistencia tras despliegues.
 
 ## Autor
 
